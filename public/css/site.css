@@ -1,0 +1,588 @@
+/* Scrollytelling site: typography, scrolly layout, chart colours. System fonts only. */
+
+:root {
+  --bg: #fbfaf7;
+  --ink: #1b1d21;
+  --muted: #5b616b;
+  --rule: #d9d6ce;
+  --card: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.93);
+  --accent: #0b5cad;
+  --shadow: rgba(27, 29, 33, 0.12);
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Series colours. Warm and cool hues differ in lightness too, so they survive colour blindness. */
+  --c-solar: #c76a00;
+  --c-wind: #0072b2;
+  --c-coal: #2f2f2f;
+  --c-hydro: #00838f;
+  --c-gas: #8e44ad;
+  --c-nuclear: #b5372d;
+  --c-bioenergy: #8a6d00;
+  --c-other_renewables: #4d9a2f;
+  --c-clean: #0a7d5a;
+  --c-fossil: #7a4a2a;
+  --c-demand: #444444;
+  --c-delhi: #b3361f;
+  --c-mumbai: #0072b2;
+  --c-kolkata: #7b3fa0;
+  --c-chennai: #00876c;
+  --c-hyderabad: #9a6a00;
+  --c-bengaluru: #3a6f8f;
+  --c-ahmedabad: #d1558a;
+  --c-nagpur: #5d6b00;
+  --fb-0: #0072b2;
+  --fb-1: #c76a00;
+  --fb-2: #00876c;
+  --fb-3: #8e44ad;
+  --fb-4: #b5372d;
+  --fb-5: #3a6f8f;
+  --fb-6: #8a6d00;
+  --fb-7: #5b616b;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --ink: #ebeae6;
+    --muted: #a5abb5;
+    --rule: #333841;
+    --card: #1c2027;
+    --card-glass: rgba(28, 32, 39, 0.93);
+    --accent: #7ab7ff;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --c-solar: #ffb347;
+    --c-wind: #5eb1ef;
+    --c-coal: #b8b8b8;
+    --c-hydro: #35c4d4;
+    --c-gas: #c792ea;
+    --c-nuclear: #ff8a7a;
+    --c-bioenergy: #d4c04a;
+    --c-other_renewables: #8fd36b;
+    --c-clean: #4fd1a0;
+    --c-fossil: #c99a76;
+    --c-demand: #e6e6e6;
+    --c-delhi: #ff8a75;
+    --c-mumbai: #5eb1ef;
+    --c-kolkata: #c792ea;
+    --c-chennai: #4fd1a0;
+    --c-hyderabad: #f2b84b;
+    --c-bengaluru: #7fd0e0;
+    --c-ahmedabad: #f58fba;
+    --c-nagpur: #b9c84a;
+    --fb-0: #5eb1ef;
+    --fb-1: #ffb347;
+    --fb-2: #4fd1a0;
+    --fb-3: #c792ea;
+    --fb-4: #ff8a7a;
+    --fb-5: #7fd0e0;
+    --fb-6: #d4c04a;
+    --fb-7: #a5abb5;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--sans);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- story head and foot ---- */
+
+.story-head,
+.story-foot {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 1.5rem;
+}
+
+.story-head h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+}
+
+.story-head .dek {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.story-head .byline,
+.story-foot {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.story-head .byline {
+  margin: 0;
+}
+
+.story-foot {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.story-foot h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.story-foot ul {
+  padding-left: 1.2rem;
+}
+
+/* ---- scrolly layout ---- */
+
+.scrolly {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.scrolly__steps {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.scrolly__graphic {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  height: calc(100vh - 2rem);
+  height: calc(100svh - 2rem);
+  margin: 0;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: auto;
+}
+
+.step {
+  min-height: 80vh;
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-margin-top: 10vh;
+}
+
+.step:last-child {
+  min-height: 55vh;
+}
+
+.step:focus-visible {
+  outline: none;
+}
+
+/* A step's children (heading, paragraphs) read as one card: only the outer corners round. */
+.step > * {
+  max-width: 34rem;
+  margin: 0;
+  padding: 0.75rem 1.1rem 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-width: 0 1px;
+  border-left: 4px solid var(--rule);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.step > :first-child {
+  border-top-width: 1px;
+  border-radius: 0.5rem 0.5rem 0 0;
+  padding-top: 1rem;
+}
+
+.step > :last-child {
+  border-bottom-width: 1px;
+  border-radius: 0 0 0.5rem 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.step > :only-child {
+  border-radius: 0.5rem;
+}
+
+.step.is-active > * {
+  border-left-color: var(--accent);
+  box-shadow: 0 2px 14px var(--shadow);
+}
+
+.step:focus-visible > :first-child {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .scrolly {
+    display: block;
+    padding: 0;
+  }
+
+  /* The chart sits above the steps with an opaque background: cards slide under it, so the
+     chart is never covered and the active card is read in the space below it. */
+  .scrolly__graphic {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 50vh;
+    height: 50svh;
+    padding: 0.25rem 0.5rem;
+    justify-content: flex-start;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .scrolly__steps {
+    position: relative;
+    z-index: 2;
+    padding: 0 0.75rem;
+  }
+
+  /* Step height roughly equals the space below the chart, so each card is in view for most
+     of the time its chart state is shown (activation line: 0.8 of the viewport, main.js). */
+  .step,
+  .step:last-child {
+    min-height: 42vh;
+    padding: 0.75rem 0;
+    justify-content: flex-start;
+    scroll-margin-top: 52vh;
+  }
+
+  .step:last-child {
+    min-height: 50vh;
+  }
+
+  .step > * {
+    max-width: none;
+  }
+}
+
+/* ---- chart ---- */
+
+.chart {
+  width: 100%;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  font-family: var(--sans);
+}
+
+.chart .gl {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.chart .axis {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.chart .tick,
+.chart .unit {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.chart .unit {
+  font-weight: 600;
+}
+
+.chart .rule {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 4;
+}
+
+.chart .halo {
+  fill: var(--ink);
+  font-size: 12px;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.chart .note__dot {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.series {
+  color: var(--c-fb, var(--fb-0));
+}
+
+.series[data-i="0"] { --c-fb: var(--fb-0); }
+.series[data-i="1"] { --c-fb: var(--fb-1); }
+.series[data-i="2"] { --c-fb: var(--fb-2); }
+.series[data-i="3"] { --c-fb: var(--fb-3); }
+.series[data-i="4"] { --c-fb: var(--fb-4); }
+.series[data-i="5"] { --c-fb: var(--fb-5); }
+.series[data-i="6"] { --c-fb: var(--fb-6); }
+.series[data-i="7"] { --c-fb: var(--fb-7); }
+
+.series--solar { color: var(--c-solar); }
+.series--wind { color: var(--c-wind); }
+.series--coal { color: var(--c-coal); }
+.series--hydro { color: var(--c-hydro); }
+.series--gas { color: var(--c-gas); }
+.series--nuclear { color: var(--c-nuclear); }
+.series--bioenergy { color: var(--c-bioenergy); }
+.series--other_renewables { color: var(--c-other_renewables); }
+.series--clean { color: var(--c-clean); }
+.series--fossil { color: var(--c-fossil); }
+.series--demand { color: var(--c-demand); }
+
+/* Heat series are <city>_35 and <city>_40: same city colour; the 35 line is dashed. */
+.series--delhi, .series--delhi_35, .series--delhi_40 { color: var(--c-delhi); }
+.series--mumbai, .series--mumbai_35, .series--mumbai_40 { color: var(--c-mumbai); }
+.series--kolkata, .series--kolkata_35, .series--kolkata_40 { color: var(--c-kolkata); }
+.series--chennai, .series--chennai_35, .series--chennai_40 { color: var(--c-chennai); }
+.series--hyderabad, .series--hyderabad_35, .series--hyderabad_40 { color: var(--c-hyderabad); }
+.series--bengaluru, .series--bengaluru_35, .series--bengaluru_40 { color: var(--c-bengaluru); }
+.series--ahmedabad, .series--ahmedabad_35, .series--ahmedabad_40 { color: var(--c-ahmedabad); }
+.series--nagpur, .series--nagpur_35, .series--nagpur_40 { color: var(--c-nagpur); }
+
+.series__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.series[class$="_35"] .series__line {
+  stroke-dasharray: 6 5;
+}
+
+.series__area {
+  fill: currentColor;
+  fill-opacity: 0.85;
+  stroke: var(--bg);
+  stroke-width: 0.6;
+}
+
+[data-mode="stacked"] .series__line,
+[data-mode="share"] .series__line {
+  stroke-width: 1;
+}
+
+.series__dot {
+  fill: currentColor;
+}
+
+.series__label {
+  fill: var(--ink);
+  font-size: 12px;
+}
+
+.series__body {
+  transition: opacity 0.4s;
+}
+
+.series__body.is-focus .series__line {
+  stroke-width: 3.4;
+}
+
+.series__body.is-muted {
+  opacity: 0.3;
+}
+
+.series__body.is-muted .series__line {
+  stroke: var(--muted);
+}
+
+.series__body.is-muted .series__area,
+.series__body.is-muted .series__dot {
+  fill: var(--muted);
+}
+
+/* ---- data table fallback ---- */
+
+.chart__data {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.chart__data summary {
+  min-height: 2rem;
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.chart__table {
+  max-height: 30vh;
+  overflow: auto;
+  border: 1px solid var(--rule);
+}
+
+.chart__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__table caption {
+  padding: 0.4rem;
+  text-align: left;
+  color: var(--muted);
+}
+
+.chart__table th,
+.chart__table td {
+  padding: 0.25rem 0.5rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chart__table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+}
+
+.chart__table tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.chart-error {
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* ---- hub page ---- */
+
+.hub {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+}
+
+.hub h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.hub .lede {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card a {
+  display: block;
+  height: 100%;
+  padding: 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card a:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 14px var(--shadow);
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.hub-foot {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
