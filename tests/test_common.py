@@ -96,3 +96,16 @@ def test_formatters():
     assert fmt_num(12345.6) == "12,346"
     assert fmt_num(1.234, 1) == "1.2"
     assert fmt_mult(3.04) == "3.0x"
+
+
+def test_sources_round_trip(tmp_path):
+    from storydata.common import load_sources, make_source, record_sources
+
+    raw = tmp_path / "raw.csv"
+    raw.write_bytes(b"a,b\n1,2\n")
+    src = make_source(name="n", url="u", licence="l", licence_url="lu", path=raw, retrieved="d")
+    record_sources("demo", [src], tmp_path)
+    (loaded,) = load_sources("demo", tmp_path)
+    assert loaded["bytes"] == 8 and len(loaded["sha256"]) == 64
+    with pytest.raises(ContractError, match="no sources"):
+        load_sources("other", tmp_path)

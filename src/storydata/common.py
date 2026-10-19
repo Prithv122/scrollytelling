@@ -13,7 +13,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
-SOURCES_FILE = ROOT / "data" / "SOURCES.json"
+SOURCES_DIR = ROOT / "data" / "sources"
 PUBLIC_DIR = ROOT / "public"
 DATA_OUT_DIR = PUBLIC_DIR / "data"
 
@@ -80,19 +80,19 @@ def make_source(
     )
 
 
-def record_sources(story_id: str, sources: list[Source], path: Path = SOURCES_FILE) -> None:
-    """Replace this story's entries in ``data/SOURCES.json``, keeping the other stories'."""
-    doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    doc[story_id] = [asdict(s) for s in sources]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+def record_sources(story_id: str, sources: list[Source], out_dir: Path = SOURCES_DIR) -> Path:
+    """Write ``data/sources/<id>.json``: one file per story, so stories never race."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{story_id}.json"
+    path.write_text(json.dumps([asdict(s) for s in sources], indent=2) + "\n", encoding="utf-8")
+    return path
 
 
-def load_sources(story_id: str, path: Path = SOURCES_FILE) -> list[dict]:
-    doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if story_id not in doc:
+def load_sources(story_id: str, in_dir: Path = SOURCES_DIR) -> list[dict]:
+    path = in_dir / f"{story_id}.json"
+    if not path.exists():
         raise ContractError(f"no sources recorded for {story_id!r}; run `storydata fetch` first")
-    return doc[story_id]
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 # --- number formatting: the single place a fact's display text is produced ---------------

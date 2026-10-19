@@ -34,7 +34,7 @@ JavaScript (no chart library, no framework, no build step):
    `<details>` data table generated from the same state. `prefers-reduced-motion` disables tweens.
 4. **Budgets.** Each `public/data/*.json` ≤ 150 KB; all JS under `public/js/` ≤ 40 KB unminified.
    Tested.
-5. **Every source records its licence, URL, retrieval date and SHA-256** in `data/SOURCES.json`
+5. **Every source records its licence, URL, retrieval date and SHA-256** in `data/sources/<id>.json`
    (committed). Raw downloads live in `data/raw/` (git-ignored). A source with no clear open
    licence is not used; the story says so instead.
 
@@ -118,7 +118,7 @@ default export is `(data) => state[]` (one state per `.step`, same order), and w
 
 ```bash
 uv sync
-uv run storydata fetch grid      # download raw data, record SHA-256 in data/SOURCES.json
+uv run storydata fetch grid      # download raw data, record SHA-256 in data/sources/grid.json
 uv run storydata build grid      # raw -> public/data/grid.json
 uv run storydata check           # numbers in the HTML == facts in the JSON
 uv run pytest
