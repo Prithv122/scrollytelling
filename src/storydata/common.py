@@ -84,8 +84,8 @@ def record_sources(story_id: str, sources: list[Source], out_dir: Path = SOURCES
     """Write ``data/sources/<id>.json``: one file per story, so stories never race."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{story_id}.json"
-    path.write_text(json.dumps([asdict(s) for s in sources], indent=2) + "\n", encoding="utf-8", newline="
-")
+    text = json.dumps([asdict(s) for s in sources], indent=2) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
     return path
 
 
@@ -181,6 +181,5 @@ def write_story(doc: dict, out_dir: Path = DATA_OUT_DIR) -> Path:
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
     if len(text.encode("utf-8")) > MAX_STORY_BYTES:
         raise ContractError(f"{path.name} is over the {MAX_STORY_BYTES:,}-byte budget")
-    path.write_text(text + "\n", encoding="utf-8", newline="
-")
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
     return path
