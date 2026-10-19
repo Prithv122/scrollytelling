@@ -6,6 +6,13 @@ The project's own engineering guide. Root rules in `../GUIDELINES.md` apply.
 
 ## What this is
 
+> **Scope decision, 2026-10-20.** This three-story design replaces the brief approved on
+> 2026-09-30 (one weather story from #22's marts, "the hottest city changes with the season").
+> The owner chose all three India stories instead. Kept from that brief: no chart library, no build
+> step, prose numbers generated from data and tested, Lighthouse >= 95 x4, JS <= 20 kB gzip,
+> CLS < 0.02, and a caveat step where the data can't support a claim. Changed: data is reduced by a
+> Python pipeline to JSON (sources are tens of MB) instead of CSV parsed in the browser.
+
 Three scroll-driven data stories about India, drawn by one hand-built SVG chart engine in vanilla
 JavaScript (no chart library, no framework, no build step):
 
@@ -32,11 +39,18 @@ JavaScript (no chart library, no framework, no build step):
 2. **No chart library.** Scales, ticks, paths, stacking, transitions and the data table are ours.
 3. **Accessible without the visuals.** Each chart has an `aria-label` that changes per step and a
    `<details>` data table generated from the same state. `prefers-reduced-motion` disables tweens.
-4. **Budgets.** Each `public/data/*.json` ≤ 150 KB; all JS under `public/js/` ≤ 40 KB unminified.
-   Tested.
+   Steps are focusable (`tabindex="0"`); arrow keys / PageUp / PageDown move between steps. Each
+   page's `<noscript>` block states the story's key facts as text (bound with `data-fact` like
+   everything else) and links to its JSON.
+4. **Budgets — registered in `BUDGETS.md` before the chart engine landed; never raised after
+   the fact.** Lighthouse ≥ 95 ×4 on every page; all JS under `public/js/` ≤ 20 kB gzip (and
+   ≤ 40 KB unminified); CLS < 0.02 across every scroll step; each `public/data/*.json` ≤ 150 KB.
+   A missed budget is reported with the exact number and cause.
 5. **Every source records its licence, URL, retrieval date and SHA-256** in `data/sources/<id>.json`
    (committed). Raw downloads live in `data/raw/` (git-ignored). A source with no clear open
    licence is not used; the story says so instead.
+6. **Deterministic builds.** `storydata build` on the same raw files gives byte-identical JSON
+   (tested on fixtures; checked locally against the committed files and raw SHA-256s).
 
 ## Data contract — `public/data/<id>.json`
 
