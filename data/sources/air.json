@@ -1,0 +1,533 @@
+[
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2015",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2015/NewDelhi_PM2.5_2015_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "e7660b21066a6b79723da7022934d76cf032edd66561bca1061f7864d3d19f52",
+    "bytes": 945526
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2016",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2016/NewDelhi_PM2.5_2016_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "f36e791cccbb69b7f531455f92b249eb033275965842b186217018676af43956",
+    "bytes": 953458
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2017",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2017/NewDelhi_PM2.5_2017_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "60eb04ec4604278dc9ac22c9a06579622e93fcd5e266fcc0b1edc29691c8cdbf",
+    "bytes": 951192
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2018",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2018/NewDelhi_PM2.5_2018_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "9c0f04a435caf761671d1d7e0269b62c51c5ea178858c0878c7a2f35ceb6cdf1",
+    "bytes": 942741
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2019",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2019/NewDelhi_PM2.5_2019_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "64212c990155dbc2908576c36ce348834af4d575a1d1a0fd492e54f63ad58396",
+    "bytes": 856375
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2020",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2020/NewDelhi_PM2.5_2020_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "9ec8379e14c4eb2cd3b7a2c6e6e578aaa1b2b9520ebda295a4a7a1067e40a172",
+    "bytes": 951485
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2021",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2021/NewDelhi_PM2.5_2021_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "16bf055aad55cbd99e56ee2f3047ba42c4b63110132dab13c6c52965419157d5",
+    "bytes": 943875
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2022",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2022/NewDelhi_PM2.5_2022_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "5133467ddce7401a4375145bf18b98b4fefa83b8d88f96dd4ee175fed517cccd",
+    "bytes": 881269
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2023",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2023/NewDelhi_PM2.5_2023_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "b3c332827a0c87f8fc4d82d4f654e71b41f31f1f37f0555d4196aeb341c70677",
+    "bytes": 957214
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2024",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2024/NewDelhi_PM2.5_2024_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "db3b712923949a16fae255ea1ea6756574257222cae1b793fa3e65a6061e3186",
+    "bytes": 954143
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2025",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2025/NewDelhi_PM2.5_2025_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "3cfbae132134cee3274ed7a862a56f872e968a1d7300e9b924d8f84ac8038887",
+    "bytes": 943902
+  },
+  {
+    "name": "Delhi US mission PM2.5, hourly, 2026",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/NewDelhi/2026/NewDelhi_PM2.5_2026_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "29a2943add32535d7dd56dd508a616752203e4f666b5cb72b5a3b79f36b5a492",
+    "bytes": 701355
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2015",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2015/Mumbai_PM2.5_2015_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "39166ca1992f1db742d85309afc1f5f0c752c17624f1bfb9ac9fd3c03b8aeae5",
+    "bytes": 899731
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2016",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2016/Mumbai_PM2.5_2016_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "7d069c4240cdb2fbfb41371d3f586a542f8154054f6defd295bcd708549b7184",
+    "bytes": 898989
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2017",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2017/Mumbai_PM2.5_2017_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "540955f8cc089998cd85e69e623a4ed5b3707c0a49c2f68b3ac4a9cec4bb9fb9",
+    "bytes": 901924
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2018",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2018/Mumbai_PM2.5_2018_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "c5c74d5e3c1e1bf71011d6e1e2e53a39963253b6d72d322fb32f61f76f4516e0",
+    "bytes": 756482
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2019",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2019/Mumbai_PM2.5_2019_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "5a0132971259fa2fc82a6a517bee6da6bb96e93a69c6c9da70da9be4ff6dd735",
+    "bytes": 861817
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2020",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2020/Mumbai_PM2.5_2020_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "93a50c18ceddca0169a9abe1db7d0acaa5c9f195e65a58be71832d57d575e57c",
+    "bytes": 787001
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2021",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2021/Mumbai_PM2.5_2021_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "466e5ffa5317271192d172b2f027fb772a3742bf00e7449f68f4a9a147e12020",
+    "bytes": 876598
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2022",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2022/Mumbai_PM2.5_2022_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "afdcbc233a701bc69aab7d88bc1922ac8cbe0758ce4108e0c7972948f66cda52",
+    "bytes": 887122
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2023",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2023/Mumbai_PM2.5_2023_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "92e4a075f8886aab9491005b9e8f8c570ed088f8a219ffa36b8c1af94d3369fe",
+    "bytes": 861643
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2024",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2024/Mumbai_PM2.5_2024_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "e8998edb59d409263805037b50b6238ea198894dc5b58b0d9036ed59011581f8",
+    "bytes": 886535
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2025",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2025/Mumbai_PM2.5_2025_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "a0a2e97bcff0ee101925d2932b4be4f7fb9eb73c19cb3b51da25fd2f266d5008",
+    "bytes": 156772
+  },
+  {
+    "name": "Mumbai US mission PM2.5, hourly, 2026",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Mumbai/2026/Mumbai_PM2.5_2026_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "e44166c100b50e1c84c4f9b264a3f154b5ac7e462debf9d001a214b82ce81378",
+    "bytes": 99188
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2015",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2015/Kolkata_PM2.5_2015_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "a42a21bd2d8605f046519126e3ee965fa6da414b5d581897c519cb80460187c0",
+    "bytes": 911616
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2016",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2016/Kolkata_PM2.5_2016_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "e1f0ecd2e5652fd094da3bd71bc90f0b0ca3e319a108b8e5b223418149438240",
+    "bytes": 934170
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2017",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2017/Kolkata_PM2.5_2017_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "8d2ab39c290d2c40c0694d7ff3070496713a723e21f95cd9f0e1166b6120748d",
+    "bytes": 949126
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2018",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2018/Kolkata_PM2.5_2018_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "f11f8e6e963397c30f8a452c4f045f3ee646c838d9ccfb8dcfae7d9614ee88a0",
+    "bytes": 846248
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2019",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2019/Kolkata_PM2.5_2019_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "833631c5ce4d44f118af3ad45f2ac256b98feee10e18180900caf2126642402f",
+    "bytes": 845866
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2020",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2020/Kolkata_PM2.5_2020_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "ab104ab27892b52c4acd693443b85848b62b19deb7eec877ee29c5b8fe748f7d",
+    "bytes": 833638
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2021",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2021/Kolkata_PM2.5_2021_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "79760f7ff1fbd910b962ad4f3f965b8e5810a18b75e2113ff425b9a1e3502a8d",
+    "bytes": 887144
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2022",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2022/Kolkata_PM2.5_2022_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "192395765cec2ad40fc0b9c41f73ca9954d4bc7fd0f20830fa95df1a30da5670",
+    "bytes": 809843
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2023",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2023/Kolkata_PM2.5_2023_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "9170a9ab1da4cae5c31aa94719f0f3290e81787bda4278bcf6c19d19456e2423",
+    "bytes": 853955
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2024",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2024/Kolkata_PM2.5_2024_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "a5e07fee73238a538fee658230f5fc311dfc909a274289509f1c5363c0a088a4",
+    "bytes": 892755
+  },
+  {
+    "name": "Kolkata US mission PM2.5, hourly, 2025",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Kolkata/2025/Kolkata_PM2.5_2025_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "3f91dcadf668f6635ef12a0bd177af8c04b9831a6be60f6be90044a410da6aed",
+    "bytes": 132541
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2015",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2015/Chennai_PM2.5_2015_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "c913ed26dcd1211c8246d9ec78ae273ca4a9f927d7a48a5e2d1d8ba535c81919",
+    "bytes": 901858
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2016",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2016/Chennai_PM2.5_2016_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "0c7fb907ce4fa54f2ff89053155c1a5b4badee2166186343d254a88405c87eb8",
+    "bytes": 929157
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2017",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2017/Chennai_PM2.5_2017_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "5d613828f79439be8544c1ca04bf04924fc54c420bd9270863be09a0a8006945",
+    "bytes": 914700
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2018",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2018/Chennai_PM2.5_2018_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "dfdcf09c72b978a079944f2c05ecb52e04f018a5edfb7c329bbe743af57e622c",
+    "bytes": 744000
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2019",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2019/Chennai_PM2.5_2019_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "f5487358a01815fad82a7cc7f3ba0ae3638a102be0117d1d482b488d63e84473",
+    "bytes": 877839
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2020",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2020/Chennai_PM2.5_2020_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "2fff70623549193d1250ece777b402b43c0ef66c0caa734d574f4b723e6bfb73",
+    "bytes": 881633
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2021",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2021/Chennai_PM2.5_2021_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "fba3a8fd05f8fd355618b404380e05ca176103f4ec72db0a468988cb57e96564",
+    "bytes": 900089
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2022",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2022/Chennai_PM2.5_2022_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "971b55f0e6ad9e00b99209c050bf7a2c99061b08eb5e7e8b8061ef2b7270e9a6",
+    "bytes": 907910
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2023",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2023/Chennai_PM2.5_2023_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "b72866cef74bf6a3377b4434a3929e639313095e4c428b498473d3387c9410c5",
+    "bytes": 853232
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2024",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2024/Chennai_PM2.5_2024_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "b091a5ba9e1b042d891139b64d4ea78514b4a84dda9e2d1d49cca5ae0f7a22c4",
+    "bytes": 823977
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2025",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2025/Chennai_PM2.5_2025_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "ad8244ccfc6e367d78c34eaea40c2655e5ded2a058fd759b7059d2dff6730c1d",
+    "bytes": 433909
+  },
+  {
+    "name": "Chennai US mission PM2.5, hourly, 2026",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Chennai/2026/Chennai_PM2.5_2026_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "3d3cf888cfa28844a293c5dac23492b499a268e6ae076f6c09f5f059e272bb69",
+    "bytes": 369506
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2015",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2015/Hyderabad_PM2.5_2015_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "f0d5d3de2c5e41c3aea9ae33d9c74dfcf1cefb882816b181c804d38e91cd61f7",
+    "bytes": 967700
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2016",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2016/Hyderabad_PM2.5_2016_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "025e02640563f55c07e2a97fa4f8b7610d84085bc396c06549a880ca7441ddc7",
+    "bytes": 956347
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2017",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2017/Hyderabad_PM2.5_2017_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "b93f33fe415e159d43ebbd2991123290637f56d6b53edb592531aa9e6caf7540",
+    "bytes": 953111
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2018",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2018/Hyderabad_PM2.5_2018_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "0f6ed74170bfb232a63dc34a37a11ebf6a1695f96add23d0b3903a84fd9fdf2d",
+    "bytes": 811471
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2019",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2019/Hyderabad_PM2.5_2019_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "0210b9585b90bf63ca3a4c646d7ec4325140c88249a021c1d30f167c8ab4f27b",
+    "bytes": 901906
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2020",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2020/Hyderabad_PM2.5_2020_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "92da91b873265f71251f12c4aca9765f824f07be23c5a92bdc476199141a356e",
+    "bytes": 895617
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2021",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2021/Hyderabad_PM2.5_2021_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "f39deb9b235b02e281c48f00851dc82d605ee40f6fa30f99df060d1bd323c2a5",
+    "bytes": 902440
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2022",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2022/Hyderabad_PM2.5_2022_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "f0e1053192ffd2c2fbe9f44a0f21adb1d4bcd6315974f9baff893f01c90bc8a8",
+    "bytes": 931973
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2023",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2023/Hyderabad_PM2.5_2023_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "0b53a952245c1b600b97e3e77587d80b9735a9f58c89324698127e4442bca6b5",
+    "bytes": 849007
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2024",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2024/Hyderabad_PM2.5_2024_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "aa3147f23767e519fd030a1b685e52dd7afccc0e337563e3fcfd6b2c29411b81",
+    "bytes": 860757
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2025",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2025/Hyderabad_PM2.5_2025_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "9fa2d1a39d459793c2ade2941e112ced8fef89d13912855c5bc3d3ed02dd8872",
+    "bytes": 644628
+  },
+  {
+    "name": "Hyderabad US mission PM2.5, hourly, 2026",
+    "url": "https://files.airnowtech.org/airnow/EmbassyHistorical/Hyderabad/2026/Hyderabad_PM2.5_2026_YTD.csv",
+    "licence": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+    "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "retrieved": "2026-10-20",
+    "sha256": "7d3985002cac4bd41968a13650a76ccaaea37fc10609778cf45dfc002950f992",
+    "bytes": 243216
+  }
+]
