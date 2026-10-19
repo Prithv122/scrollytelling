@@ -109,3 +109,10 @@ def test_sources_round_trip(tmp_path):
     assert loaded["bytes"] == 8 and len(loaded["sha256"]) == 64
     with pytest.raises(ContractError, match="no sources"):
         load_sources("other", tmp_path)
+
+
+def test_write_story_is_byte_deterministic_with_lf(tmp_path):
+    a = write_story(_doc(), tmp_path / "a").read_bytes()
+    b = write_story(_doc(), tmp_path / "b").read_bytes()
+    assert a == b
+    assert b"\r\n" not in a and a.endswith(b"\n")
