@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>India's grid: solar grew fast, but did coal fall?</title>
+    <meta
+      name="description"
+      content="Monthly electricity generation in India by source: how fast solar grew, whether coal generation actually fell, and what monthly data cannot show. Data: Ember, CC BY 4.0."
+    />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body data-story="grid">
+    <header class="story-head">
+      <p class="story-head__kicker"><a href="index.html">Data stories on India</a></p>
+      <h1>India's grid: how fast solar grew, and whether coal actually fell</h1>
+      <p class="story-head__dek">
+        Monthly electricity generation by source, from
+        <span data-fact="grid.year_base">2019</span> to
+        <span data-fact="grid.data_end">May 2026</span>. Scroll down.
+      </p>
+      <p class="story-head__byline">Data: Ember monthly electricity data (CC BY 4.0)</p>
+    </header>
+
+    <noscript>
+      <p>
+        This story draws its charts with JavaScript. The key facts, as text (full data in
+        <a href="data/grid.json">data/grid.json</a>):
+      </p>
+      <ul>
+        <li>
+          Total generation grew from <span data-fact="grid.total_base_twh">1,380</span> TWh in
+          <span data-fact="grid.year_base">2019</span> to
+          <span data-fact="grid.total_last_twh">1,869</span> TWh in
+          <span data-fact="grid.year_last">2025</span>.
+        </li>
+        <li>
+          Solar generation went from <span data-fact="grid.solar_base_twh">48</span> TWh to
+          <span data-fact="grid.solar_last_twh">206</span> TWh, a factor of
+          <span data-fact="grid.solar_mult">4.3x</span>.
+        </li>
+        <li>
+          Coal generation went from <span data-fact="grid.coal_base_twh">999</span> TWh to
+          <span data-fact="grid.coal_last_twh">1,284</span> TWh over the same years. It fell by
+          <span data-fact="grid.coal_yoy_pct">3.3%</span> in
+          <span data-fact="grid.year_last">2025</span> alone.
+        </li>
+        <li>
+          Coal's share of generation went from
+          <span data-fact="grid.coal_share_base">72.4%</span> to
+          <span data-fact="grid.coal_share_last">68.7%</span>; the clean share went from
+          <span data-fact="grid.clean_share_base">24.1%</span> to
+          <span data-fact="grid.clean_share_last">29.9%</span>.
+        </li>
+      </ul>
+    </noscript>
+
+    <main class="scrolly">
+      <figure class="scrolly__graphic" id="chart" aria-live="polite"></figure>
+      <div class="scrolly__steps">
+        <section class="step" tabindex="0">
+          <h2>Demand keeps climbing</h2>
+          <p>
+            India generated much more electricity in
+            <span data-fact="grid.year_last">2025</span> than in
+            <span data-fact="grid.year_base">2019</span>: total generation rose from
+            <span data-fact="grid.total_base_twh">1,380</span> to
+            <span data-fact="grid.total_last_twh">1,869</span> terawatt-hours (TWh), up
+            <span data-fact="grid.total_growth_pct">35.5%</span>. Any source has to keep growing
+            just to hold its share of that.
+          </p>
+        </section>
+
+        <section class="step" tabindex="0">
+          <h2>Solar went from a rounding error to a pillar</h2>
+          <p>
+            Solar produced <span data-fact="grid.solar_base_twh">48</span> TWh in
+            <span data-fact="grid.year_base">2019</span> and
+            <span data-fact="grid.solar_last_twh">206</span> TWh in
+            <span data-fact="grid.year_last">2025</span>, <span data-fact="grid.solar_mult">4.3x</span>
+            as much. Its share of all generation went from
+            <span data-fact="grid.solar_share_base">3.4%</span> to
+            <span data-fact="grid.solar_share_last">11.0%</span>. The record month is the latest in
+            the data, <span data-fact="grid.solar_record_month">May 2026</span>, at
+            <span data-fact="grid.solar_record_twh">25.8</span> TWh.
+          </p>
+        </section>
+
+        <section class="step" tabindex="0">
+          <h2>Coal did not fall. It kept rising.</h2>
+          <p>
+            Between <span data-fact="grid.year_base">2019</span> and
+            <span data-fact="grid.year_last">2025</span>, coal generation rose from
+            <span data-fact="grid.coal_base_twh">999</span> to
+            <span data-fact="grid.coal_last_twh">1,284</span> TWh, up
+            <span data-fact="grid.coal_change_pct">28.6%</span>. Solar added
+            <span data-fact="grid.solar_add_twh">159</span> TWh over those years, but coal added
+            <span data-fact="grid.coal_add_twh">286</span> TWh. Of all the extra electricity India
+            generated, coal supplied <span data-fact="grid.coal_of_growth">58.4%</span> and solar
+            <span data-fact="grid.solar_of_growth">32.4%</span>.
+          </p>
+        </section>
+
+        <section class="step" tabindex="0">
+          <h2>Last year coal dipped, but it is not yet a trend</h2>
+          <p>
+            Coal generation did fall in <span data-fact="grid.year_last">2025</span>, from
+            <span data-fact="grid.coal_prev_twh">1,328</span> TWh in
+            <span data-fact="grid.year_prev">2024</span> to
+            <span data-fact="grid.coal_last_twh">1,284</span> TWh, down
+            <span data-fact="grid.coal_yoy_pct">3.3%</span>. The year after is less encouraging: in
+            <span data-fact="grid.ytd_label">January to May</span>
+            <span data-fact="grid.ytd_year">2026</span>, coal generation was up
+            <span data-fact="grid.ytd_coal_pct">1.7%</span> on the same months a year earlier,
+            while total generation grew <span data-fact="grid.ytd_total_pct">6.0%</span>. Solar
+            added <span data-fact="grid.ytd_solar_add_twh">30</span> TWh in those months.
+          </p>
+        </section>
+
+        <section class="step" tabindex="0">
+          <h2>Coal's share is falling because the rest grew faster</h2>
+          <p>
+            Share and volume are different questions. Coal's share of generation slipped from
+            <span data-fact="grid.coal_share_base">72.4%</span> in
+            <span data-fact="grid.year_base">2019</span> to
+            <span data-fact="grid.coal_share_last">68.7%</span> in
+            <span data-fact="grid.year_last">2025</span>. The clean share (solar, wind, hydro,
+            nuclear and bioenergy) rose from
+            <span data-fact="grid.clean_share_base">24.1%</span> to
+            <span data-fact="grid.clean_share_last">29.9%</span>. Coal lost share without shrinking.
+          </p>
+        </section>
+
+        <section class="step" tabindex="0">
+          <h2>The monsoon rewires the grid</h2>
+          <p>
+            In <span data-fact="grid.year_last">2025</span>, hydro peaked at
+            <span data-fact="grid.hydro_peak_twh">25.2</span> TWh in
+            <span data-fact="grid.hydro_peak_month">August 2025</span> and bottomed out at
+            <span data-fact="grid.hydro_low_twh">7.5</span> TWh in
+            <span data-fact="grid.hydro_low_month">February 2025</span>. Wind peaked at
+            <span data-fact="grid.wind_peak_twh">17.6</span> TWh in
+            <span data-fact="grid.wind_peak_month">July 2025</span>. Across June to September the
+            clean share was <span data-fact="grid.clean_share_monsoon">35.5%</span> and coal's share
+            <span data-fact="grid.coal_share_monsoon">62.9%</span>; in the other months they were
+            <span data-fact="grid.clean_share_rest">26.8%</span> and
+            <span data-fact="grid.coal_share_rest">71.8%</span>.
+          </p>
+        </section>
+
+        <section class="step" tabindex="0">
+          <h2>What this data cannot tell you</h2>
+          <p>
+            These are monthly totals of energy. They cannot show the evening peak, when demand is
+            highest and the sun has gone; that needs hourly data. A larger solar share is not the
+            same as solar meeting peak demand. The file carries no estimated or provisional flag,
+            so every month is treated as published, and it ends in
+            <span data-fact="grid.data_end">May 2026</span>, which is why the last full year is
+            <span data-fact="grid.year_last">2025</span> and the
+            <span data-fact="grid.ytd_year">2026</span> comparisons cover part of a year. The data
+            also says what happened, not why: demand, weather and hydro all move coal.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="story-foot">
+      <p>
+        <a href="index.html">Back to all stories</a>
+      </p>
+      <h2>Source and method</h2>
+      <p>
+        Source:
+        <a href="https://ember-energy.org/data/monthly-electricity-data/"
+          >Ember, Monthly Electricity Data</a
+        >
+        (<a
+          href="https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/monthly_full_release_long_format.csv"
+          >long-format CSV</a
+        >), retrieved <span data-fact="grid.retrieved">20 October 2026</span>. Licence:
+        <a href="https://ember-energy.org/creative-commons/">Creative Commons Attribution 4.0
+        (CC BY 4.0)</a>. Changes made: India's generation rows only, summed and divided into
+        shares by this site; published as <a href="data/grid.json">data/grid.json</a>.
+      </p>
+      <ul>
+        <li>
+          Generation in TWh, India only, by month. "Gas" includes Ember's "Other Fossil"; "clean"
+          is solar, wind, hydro, nuclear, bioenergy and other renewables.
+        </li>
+        <li>
+          Calendar-year figures use complete years only (first
+          <span data-fact="grid.year_base">2019</span>, last
+          <span data-fact="grid.year_last">2025</span>). Part-year comparisons set
+          <span data-fact="grid.ytd_label">January to May</span> against the same months a year
+          earlier. The monsoon is taken as June to September.
+        </li>
+        <li>
+          Shares are each source's generation divided by total generation. Percentages and TWh
+          are rounded for display only.
+        </li>
+      </ul>
+    </footer>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

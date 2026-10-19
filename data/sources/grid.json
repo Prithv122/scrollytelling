@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Ember monthly electricity data",
+    "url": "https://ember-energy.org/data/monthly-electricity-data/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://ember-energy.org/creative-commons/",
+    "retrieved": "2026-10-20",
+    "sha256": "2615fea2b9b644a9703bb19e1c24be370b04131a1a9cceae71e471a298ba2246",
+    "bytes": 70337486
+  }
+]
