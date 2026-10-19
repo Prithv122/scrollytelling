@@ -5,7 +5,7 @@
       "url": [
         "http://localhost/index.html",
         "http://localhost/grid.html",
-        "http://localhost/upi.html",
+        "http://localhost/heat.html",
         "http://localhost/air.html"
       ],
       "numberOfRuns": 3,

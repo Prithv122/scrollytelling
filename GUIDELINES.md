@@ -6,9 +6,12 @@ The project's own engineering guide. Root rules in `../GUIDELINES.md` apply.
 
 ## What this is
 
-> **Scope decision, 2026-10-20.** This three-story design replaces the brief approved on
+> **Scope decision, 2026-10-20 (owner).** This three-chapter design (grid, air, heat) explicitly
+> supersedes and replaces the single climate-story brief approved on
 > 2026-09-30 (one weather story from #22's marts, "the hottest city changes with the season").
-> The owner chose all three India stories instead. Kept from that brief: no chart library, no build
+> The owner chose three India stories instead. A UPI-vs-cash story was dropped the same day: no
+> openly licensed, keyless source exists (NPCI is behind a bot wall, RBI is "All Rights Reserved",
+> data.gov.in holds annual figures only); `heat` replaced it. Kept from that brief: no chart library, no build
 > step, prose numbers generated from data and tested, Lighthouse >= 95 x4, JS <= 20 kB gzip,
 > CLS < 0.02, and a caveat step where the data can't support a claim. Changed: data is reduced by a
 > Python pipeline to JSON (sources are tens of MB) instead of CSV parsed in the browser.
@@ -19,7 +22,7 @@ JavaScript (no chart library, no framework, no build step):
 | Id | Story | Data |
 |---|---|---|
 | `grid` | India's power grid: how fast solar grew, and whether coal actually fell | Ember monthly electricity data (CC BY 4.0) |
-| `upi` | UPI and cash: did digital payments shrink cash, or grow beside it? | NPCI UPI statistics + RBI currency in circulation (licence checked before use) |
+| `heat` | India's heat: are the metros getting more very hot days? | Open-Meteo historical weather API, ERA5-Land reanalysis 1980–2025 (CC BY 4.0) |
 | `air` | India's air: the seasonal PM2.5 cycle, Delhi against other metros | OpenAQ / CPCB station data (licence checked before use) |
 
 ## Stack

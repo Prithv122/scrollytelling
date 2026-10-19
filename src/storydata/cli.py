@@ -8,7 +8,7 @@ import sys
 
 from storydata.check import check_site
 
-STORIES = ("grid", "upi", "air")
+STORIES = ("grid", "heat", "air")
 
 
 def _story_module(story_id: str):

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
 
 const ROOT = fileURLToPath(new URL("../public/", import.meta.url));
-const PAGES = ["index.html", "grid.html", "upi.html", "air.html"];
+const PAGES = ["index.html", "grid.html", "heat.html", "air.html"];
 const VIEWPORTS = [
   { name: "desktop", width: 1350, height: 940 },
   { name: "mobile", width: 375, height: 812, isMobile: true, hasTouch: true },

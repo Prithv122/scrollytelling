@@ -6,7 +6,7 @@ number and its cause.
 
 | Budget | Limit | How it is measured | Measured | Pass? |
 |---|---|---|---|---|
-| Lighthouse, every page (`index`, `grid`, `upi`, `air`) | ≥ 95 in Performance, Accessibility, Best Practices, SEO | `npm run lhci` (3 runs per page, median, desktop preset of Lighthouse CI) | _not yet_ | |
+| Lighthouse, every page (`index`, `grid`, `heat`, `air`) | ≥ 95 in Performance, Accessibility, Best Practices, SEO | `npm run lhci` (3 runs per page, median, desktop preset of Lighthouse CI) | _not yet_ | |
 | JavaScript shipped | ≤ 20 kB gzip total for `public/js/**` (and ≤ 40 KB unminified) | `tests/test_site.py` (gzip level 9 per file, summed) | _not yet_ | |
 | Layout shift | CLS < 0.02, summed over a full scroll through every step | `scripts/measure-cls.mjs` (headless Chrome, `layout-shift` entries without recent input) | _not yet_ | |
 | Story data | ≤ 150 KB per `public/data/*.json` | `storydata build` refuses to write a larger file; `tests/test_site.py` | _not yet_ | |
