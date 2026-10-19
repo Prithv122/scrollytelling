@@ -1,0 +1,15 @@
+{
+  "name": "scrollytelling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test-js/",
+    "validate": "html-validate \"public/*.html\"",
+    "lhci": "node scripts/run-lhci.cjs"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.15.1",
+    "html-validate": "11.10.0",
+    "puppeteer": "25.9.0"
+  }
+}

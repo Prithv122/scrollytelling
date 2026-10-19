@@ -1,0 +1,140 @@
+# scrollytelling — B3
+
+**Tier:** 3 · **Category:** B — Web dev HTML/CSS · **Wave:** 4
+
+The project's own engineering guide. Root rules in `../GUIDELINES.md` apply.
+
+## What this is
+
+Three scroll-driven data stories about India, drawn by one hand-built SVG chart engine in vanilla
+JavaScript (no chart library, no framework, no build step):
+
+| Id | Story | Data |
+|---|---|---|
+| `grid` | India's power grid: how fast solar grew, and whether coal actually fell | Ember monthly electricity data (CC BY 4.0) |
+| `upi` | UPI and cash: did digital payments shrink cash, or grow beside it? | NPCI UPI statistics + RBI currency in circulation (licence checked before use) |
+| `air` | India's air: the seasonal PM2.5 cycle, Delhi against other metros | OpenAQ / CPCB station data (licence checked before use) |
+
+## Stack
+
+- **Front end:** HTML5, CSS3, vanilla ES modules in `public/`. Deployed as-is to GitHub Pages.
+- **Data pipeline:** Python 3.13 + `uv`, package `storydata` in `src/`. It downloads the raw
+  sources, reduces them to small JSON files in `public/data/`, and checks the stories' numbers.
+- **Checks:** `pytest` + `ruff` (pipeline and fact check), `node --test` (chart engine, no
+  dependencies), `html-validate`, Lighthouse CI (≥ 95 on all four categories).
+
+## Non-negotiables
+
+1. **No number in the prose is typed by hand.** Every number in a story's text sits in an element
+   with `data-fact="<story>.<key>"`, and its text must equal `facts.<key>.display` in that story's
+   JSON. `uv run storydata check` (also a pytest) fails on any mismatch, on any unknown key, and on
+   any digit in step text outside a `data-fact` element (four-digit years excepted).
+2. **No chart library.** Scales, ticks, paths, stacking, transitions and the data table are ours.
+3. **Accessible without the visuals.** Each chart has an `aria-label` that changes per step and a
+   `<details>` data table generated from the same state. `prefers-reduced-motion` disables tweens.
+4. **Budgets.** Each `public/data/*.json` ≤ 150 KB; all JS under `public/js/` ≤ 40 KB unminified.
+   Tested.
+5. **Every source records its licence, URL, retrieval date and SHA-256** in `data/SOURCES.json`
+   (committed). Raw downloads live in `data/raw/` (git-ignored). A source with no clear open
+   licence is not used; the story says so instead.
+
+## Data contract — `public/data/<id>.json`
+
+```json
+{
+  "id": "grid",
+  "title": "India's grid",
+  "x": "month",
+  "sources": [
+    {"name": "Ember monthly electricity data", "url": "https://...", "licence": "CC BY 4.0",
+     "licence_url": "https://...", "retrieved": "2026-10-20", "sha256": "...", "bytes": 70337486}
+  ],
+  "series": {
+    "solar": {"label": "Solar", "unit": "TWh", "values": [["2019-01", 3.21], ["2019-02", 3.40]]}
+  },
+  "facts": {
+    "solar_share_2025": {"value": 0.0912, "display": "9.1%", "what": "solar share of generation, calendar 2025"}
+  }
+}
+```
+
+- `x` is `"month"` (`YYYY-MM`), `"year"` (`YYYY`) or `"day"` (`YYYY-MM-DD`). All series in one
+  file share the same x grid, in ascending order, same length. Missing values are `null`.
+- Series keys and fact keys are `snake_case`. `display` is exactly the text the page shows.
+- `storydata.common.validate_story()` enforces all of this; `write_story()` calls it.
+
+## Chart engine — `public/js/chart/`
+
+```js
+import { createChart } from "./chart/index.js";
+const chart = createChart(containerEl, { xType: "month", height: 420 });
+chart.update(state, { duration: 600 });   // tweens from the current state
+chart.destroy();
+```
+
+`state`:
+
+```js
+{
+  mode: "lines" | "stacked" | "share",        // share = stacked, normalised to 100%
+  x: { domain: ["2019-01", "2026-06"] },       // optional; default = data extent
+  y: { domain: [0, 200], label: "TWh", format: "num" | "pct" | "int" }, // domain optional
+  series: [{ key: "solar", label: "Solar", values: [["2019-01", 3.2], ...],
+             emphasis: "focus" | "normal" | "muted" }],
+  annotations: [{ x: "2025-05", y: 18.4, text: "Record month" }],
+  rules: [{ y: 60, text: "WHO-style guideline" }],
+  description: "Solar generation rose from ... (aria text for this step)"
+}
+```
+
+- Series are coloured by CSS: class `series series--<key>`, colour from `--c-<key>` (fallback
+  palette for unknown keys). Lines break on `null`. Lines are labelled at their right end; no
+  legend box.
+- Transitions tween numbers (y values, domains), never SVG path strings.
+- `renderTable(state)` returns a `<table>` for the `<details>` fallback.
+
+## Page skeleton — `public/<id>.html`
+
+```html
+<body data-story="grid">
+  <header class="story-head">…title, dek, byline…</header>
+  <main class="scrolly">
+    <figure class="scrolly__graphic" id="chart" aria-live="polite"></figure>
+    <div class="scrolly__steps">
+      <section class="step"><p>… <span data-fact="grid.solar_share_2025">9.1%</span> …</p></section>
+      …one .step per chart state…
+    </div>
+  </main>
+  <footer class="story-foot">…sources, licence, method…</footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+```
+
+`js/main.js` reads `data-story`, fetches `data/<id>.json`, imports `js/stories/<id>.js`, whose
+default export is `(data) => state[]` (one state per `.step`, same order), and wires the scroller
+(`js/scrolly.js`, IntersectionObserver at mid-viewport) to `chart.update`.
+
+## Commands
+
+```bash
+uv sync
+uv run storydata fetch grid      # download raw data, record SHA-256 in data/SOURCES.json
+uv run storydata build grid      # raw -> public/data/grid.json
+uv run storydata check           # numbers in the HTML == facts in the JSON
+uv run pytest
+npm ci
+npm test                         # chart engine unit tests (node --test)
+npm run validate                 # html-validate
+npm run lhci                     # Lighthouse CI
+```
+
+Serve locally with `uv run python -m http.server -d public 8000` (ES modules need http, not file://).
+
+## Acceptance criteria
+
+- [ ] Three stories, each with ≥ 6 steps, real data, sources and licences in the footer
+- [ ] Every prose number bound to a fact; `storydata check` green
+- [ ] Chart engine unit-tested; zero runtime dependencies
+- [ ] Lighthouse ≥ 95 on all categories for all four pages; html-validate clean
+- [ ] Budgets met; works at 375 px width; reduced-motion respected
+- [ ] Runs from a clean clone using only the documented steps
