@@ -35,6 +35,8 @@ Raw downloads are about 121 MB and are not committed (`data/raw/` is git-ignored
 
 Compiled files: `public/data/grid.json` 16,474 B, `heat.json` 61,234 B, `air.json` 47,135 B.
 
+**Licences in this repo.** The MIT licence in `LICENSE` covers the code. The data files derived from the sources (`public/data/*.json`, `data/sources/*.json`) keep their sources' terms: CC BY 4.0 for the Ember and Open-Meteo / ERA5-Land material (with the attribution and the changes made stated on each page), public domain for the AirNow material.
+
 Things to know before reading any number:
 
 - **Heat is reanalysis, not thermometers.** ERA5-Land is a weather model steered by observations, on a grid of about 9 km. Each city is one point. No station records were used.
