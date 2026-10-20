@@ -438,6 +438,12 @@ a {
   fill: currentColor;
 }
 
+.series__lead {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
 .series__body {
   transition: opacity 0.4s;
 }

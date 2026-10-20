@@ -100,3 +100,15 @@ test("alignModels maps old values onto a new x grid", () => {
   const { from } = alignModels(prev, next);
   assert.deepEqual(from.series[0].hi, [2, 6]); // known x keeps the old value, new x starts at its target
 });
+
+test("a new y format or unit snaps the y domain and fades series in instead of tweening", () => {
+  const lines = buildModel(state({ y: { format: "num", label: "TWh" } }));
+  const share = buildModel(state({ mode: "share", y: { format: "pct", label: "Share" } }));
+  const { from, to } = alignModels(lines, share);
+  assert.deepEqual(from.yd, share.yd);
+  assert.deepEqual(from.series.map((s) => s.op), [0, 0]);
+  assert.deepEqual(mixModel(from, to, 0.5).yd, share.yd);
+  const same = alignModels(lines, buildModel(state({ y: { label: "TWh" } })));
+  assert.deepEqual(same.from.yd, lines.yd); // an omitted format is "num": no snap
+  assert.deepEqual(same.from.series.map((s) => s.op), [1, 1]);
+});

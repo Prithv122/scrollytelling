@@ -38,7 +38,11 @@ export function createChart(container, opts = {}) {
   details.className = "chart__data";
   details.innerHTML = "<summary>View the data as a table</summary><div class=chart__table></div>";
   const tableBox = details.lastChild;
-  root.append(svg, details);
+  // One polite live region for the step text, outside the data table.
+  const live = document.createElement("p");
+  live.className = "sr-only";
+  live.setAttribute("aria-live", "polite");
+  root.append(live, svg, details);
   container.append(root);
 
   const recs = new Map();
@@ -66,11 +70,12 @@ export function createChart(container, opts = {}) {
       body: S("g", {}),
       area: S("path", clip, "series__area"),
       line: S("path", clip, "series__line"),
+      lead: S("line", {}, "series__lead"),
       dot: S("circle", { r: 3 }, "series__dot"),
       text: S("text", {}, "series__label"),
       cls: "",
     };
-    r.body.append(r.area, r.line, r.dot, r.text);
+    r.body.append(r.area, r.line, r.lead, r.dot, r.text);
     r.g.append(r.body);
     gSeries.append(r.g);
     return r;
@@ -120,6 +125,7 @@ export function createChart(container, opts = {}) {
       while (--last >= 0 && !(s.raw[last] != null && m.t[last] <= m.xd[1] + 1 && m.t[last] >= m.xd[0] - 1));
       const show = last >= 0 && s.hasData && s.op > 0.02;
       r.text.setAttribute("display", show ? "" : "none");
+      r.lead.setAttribute("display", "none");
       r.dot.setAttribute("display", show && m.mode === "lines" ? "" : "none");
       if (show) {
         const v = m.mode === "lines" ? s.hi[last] : (s.hi[last] + s.lo[last]) / 2;
@@ -132,6 +138,7 @@ export function createChart(container, opts = {}) {
       const x = Math.min(t.x, box.r) + 8;
       A(t.r.dot, { cx: t.x, cy: t.y });
       A(t.r.text, { x, y: ny[i] + 4 });
+      if (Math.abs(ny[i] - t.y) > 4) A(t.r.lead, { x1: t.x + 3, y1: t.y, x2: x - 2, y2: ny[i], display: "" });
       if (t.r.text.textContent !== t.text) t.r.text.textContent = t.text;
     });
 
@@ -177,6 +184,7 @@ export function createChart(container, opts = {}) {
       prevNotes: new Set(view.notes.map(noteKey)),
     };
     svg.setAttribute("aria-label", state.description || "Chart");
+    live.textContent = state.description || "";
     lastState = state;
     dirty = true;
     if (details.open) renderData();

@@ -58,7 +58,7 @@ export function buildModel(state = {}) {
     const all = series.flatMap((s) => s.hi.filter(num));
     yd = all.length ? niceDomain([Math.min(0, ...all), Math.max(...all)], 5) : [0, 1];
   }
-  return { mode, xs, t, series, xd, yd };
+  return { mode, xs, t, series, xd, yd, axis: `${state.y?.format || "num"}|${state.y?.label || ""}` };
 }
 
 const onGrid = (arr, fromXs, toXs, fallback) => {
@@ -71,6 +71,8 @@ const onGrid = (arr, fromXs, toXs, fallback) => {
  * start and an end: new series fade in, removed ones fade out. Returns { from, to }.
  */
 export function alignModels(prev, next) {
+  // A new y format or unit is a new axis: snap it and fade the series in, so ticks never mix scales.
+  if (prev && prev.axis !== next.axis) prev = { ...prev, series: [], yd: next.yd };
   const old = new Map((prev?.series || []).map((s) => [s.key, s]));
   const keep = new Set(next.series.map((s) => s.key));
   const from = next.series.map((s) => {

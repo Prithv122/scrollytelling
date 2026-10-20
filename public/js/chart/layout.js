@@ -1,12 +1,13 @@
 // Label collision, text wrapping and annotation placement.
 
-/** Spread y positions at least `gap` apart inside [top, bottom]; input order is kept. */
+/** Spread y positions at least `gap` apart inside [top, bottom] (the gap shrinks if they cannot fit); input order is kept. */
 export function nudgeLabels(ys, gap, top, bottom) {
   const order = ys.map((y, i) => i).sort((a, b) => ys[a] - ys[b]);
+  const g = Math.max(0, Math.min(gap, (bottom - top) / Math.max(1, ys.length - 1)));
   const out = ys.slice();
-  order.forEach((i, k) => (out[i] = Math.max(out[i], k ? out[order[k - 1]] + gap : top)));
+  order.forEach((i, k) => (out[i] = Math.max(out[i], k ? out[order[k - 1]] + g : top)));
   for (let k = order.length - 1; k >= 0; k--) {
-    out[order[k]] = Math.min(out[order[k]], k < order.length - 1 ? out[order[k + 1]] - gap : bottom);
+    out[order[k]] = Math.min(out[order[k]], k < order.length - 1 ? out[order[k + 1]] - g : bottom);
   }
   return out;
 }

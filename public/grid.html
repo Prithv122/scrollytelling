@@ -6,7 +6,7 @@
     <title>India's grid: solar grew fast, but did coal fall?</title>
     <meta
       name="description"
-      content="Monthly electricity generation in India by source: how fast solar grew, whether coal generation actually fell, and what monthly data cannot show. Data: Ember, CC BY 4.0."
+      content="Monthly electricity generation in India by source: how fast solar grew, whether coal generation actually fell, and what monthly data cannot show. Data: Ember, open licence."
     />
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="css/site.css" />
@@ -20,7 +20,9 @@
         <span data-fact="grid.year_base">2019</span> to
         <span data-fact="grid.data_end">May 2026</span>. Scroll down.
       </p>
-      <p class="story-head__byline">Data: Ember monthly electricity data (CC BY 4.0)</p>
+      <p class="story-head__byline">
+        Data: Ember monthly electricity data (<span data-ref>CC BY 4.0</span>)
+      </p>
     </header>
 
     <noscript>
@@ -57,7 +59,7 @@
     </noscript>
 
     <main class="scrolly">
-      <figure class="scrolly__graphic" id="chart" aria-live="polite"></figure>
+      <figure class="scrolly__graphic" id="chart"></figure>
       <div class="scrolly__steps">
         <section class="step" tabindex="0">
           <div class="step__card">
@@ -93,17 +95,20 @@
 
         <section class="step" tabindex="0">
           <div class="step__card">
-            <h2>Coal did not fall. It kept rising.</h2>
+            <h2>
+              Coal rose <span data-fact="grid.coal_change_pct">28.6%</span> over the period, with
+              dips in <span data-fact="grid.coal_dip_years">2020 and 2025</span>
+            </h2>
             <p>
               Between <span data-fact="grid.year_base">2019</span> and
               <span data-fact="grid.year_last">2025</span>, coal generation rose from
               <span data-fact="grid.coal_base_twh">999</span> to
               <span data-fact="grid.coal_last_twh">1,284</span> TWh, up
               <span data-fact="grid.coal_change_pct">28.6%</span>. Solar added
-              <span data-fact="grid.solar_add_twh">159</span> TWh over those years, but coal added
-              <span data-fact="grid.coal_add_twh">286</span> TWh. Of all the extra electricity India
-              generated, coal supplied <span data-fact="grid.coal_of_growth">58.4%</span> and solar
-              <span data-fact="grid.solar_of_growth">32.4%</span>.
+              <span data-fact="grid.solar_add_twh">158</span> TWh over those years, but coal added
+              <span data-fact="grid.coal_add_twh">285</span> TWh. Of all the extra electricity India
+              generated, coal supplied <span data-fact="grid.coal_of_growth">58.3%</span> and solar
+              <span data-fact="grid.solar_of_growth">32.3%</span>.
             </p>
           </div>
         </section>
@@ -134,8 +139,8 @@
               <span data-fact="grid.coal_share_base">72.4%</span> in
               <span data-fact="grid.year_base">2019</span> to
               <span data-fact="grid.coal_share_last">68.7%</span> in
-              <span data-fact="grid.year_last">2025</span>. The clean share (solar, wind, hydro,
-              nuclear and bioenergy) rose from
+              <span data-fact="grid.year_last">2025</span>. The clean share (everything except coal and
+              gas: solar, wind, hydro, nuclear, bioenergy and other renewables) rose from
               <span data-fact="grid.clean_share_base">24.1%</span> to
               <span data-fact="grid.clean_share_last">29.9%</span>. Coal lost share without shrinking.
             </p>
@@ -194,14 +199,15 @@
           href="https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/monthly_full_release_long_format.csv"
           >long-format CSV</a
         >), retrieved <span data-fact="grid.retrieved">20 October 2026</span>. Licence:
-        <a href="https://ember-energy.org/creative-commons/">Creative Commons Attribution 4.0
-        (CC BY 4.0)</a>. Changes made: India's generation rows only, summed and divided into
+        <a data-ref href="https://ember-energy.org/creative-commons/"
+          >Creative Commons Attribution 4.0 (CC BY 4.0)</a
+        >. Changes made: India's generation rows only, summed and divided into
         shares by this site; published as <a href="data/grid.json">data/grid.json</a>.
       </p>
       <ul>
         <li>
           Generation in TWh, India only, by month. "Gas" includes Ember's "Other Fossil"; "clean"
-          is solar, wind, hydro, nuclear, bioenergy and other renewables.
+          is everything else: solar, wind, hydro, nuclear, bioenergy and other renewables.
         </li>
         <li>
           Calendar-year figures use complete years only (first
@@ -211,8 +217,10 @@
           earlier. The monsoon is taken as June to September.
         </li>
         <li>
-          Shares are each source's generation divided by total generation. Percentages and TWh
-          are rounded for display only.
+          Shares are each source's generation divided by total generation. TWh are rounded to whole
+          numbers for display. The added TWh and the shares of the increase are computed from those
+          rounded totals, so the subtractions on this page check out; other percentages use the
+          unrounded data.
         </li>
       </ul>
     </footer>

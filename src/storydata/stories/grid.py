@@ -26,7 +26,8 @@ COUNTRY_CODE = "IND"
 CATEGORY = "Electricity generation"
 UNIT = "TWh"
 
-# Dataset variable -> wide column. Gas also takes "Other Fossil"; clean takes the rest.
+# Dataset variable -> wide column. Gas also takes "Other Fossil"; clean is solar, wind, hydro,
+# nuclear, bioenergy and other renewables.
 VARIABLES = {
     "Total Generation": "total",
     "Coal": "coal",
@@ -43,7 +44,7 @@ SERIES = {  # key -> (label, unit); this is the order in the JSON
     "total": ("Total generation", "TWh"),
     "coal": ("Coal", "TWh"),
     "gas": ("Gas and other fossil", "TWh"),
-    "clean": ("Clean (solar, wind, hydro, nuclear, bio)", "TWh"),
+    "clean": ("Clean (non-fossil)", "TWh"),
     "solar": ("Solar", "TWh"),
     "wind": ("Wind", "TWh"),
     "hydro": ("Hydro", "TWh"),
@@ -72,11 +73,12 @@ def raw_path() -> Path:
 
 
 def fetch() -> list[common.Source]:
+    """Download the CSV; the source records its URL (the dataset page is linked in the footer)."""
     dest = common.download(CSV_URL, raw_path())
     return [
         common.make_source(
             name="Ember monthly electricity data",
-            url=DATASET_URL,
+            url=CSV_URL,
             licence="CC BY 4.0",
             licence_url=LICENCE_URL,
             path=dest,
@@ -145,6 +147,17 @@ def _label(month: str) -> str:
     return f"{MONTHS[int(month[5:7]) - 1]} {month[:4]}"
 
 
+def shown(value: float) -> int:
+    """The whole-TWh number the page prints for ``value``, so sums of shown numbers add up."""
+    return int(fmt_num(value).replace(",", ""))
+
+
+def _join_and(items: list[str]) -> str:
+    return (
+        "none" if not items else ", ".join(items[:-1]) + (" and " if items[1:] else "") + items[-1]
+    )
+
+
 def _sum(col: list[float], months: list[str], pred) -> float:
     return sum(v for v, m in zip(col, months, strict=True) if pred(m))
 
@@ -189,17 +202,23 @@ def compute_facts(wide: pl.DataFrame) -> dict[str, dict]:
     f["total_base_twh"] = fact(round(tb, 3), fmt_num(tb), "total generation, base year, TWh")
     f["total_last_twh"] = fact(round(tl, 3), fmt_num(tl), "total generation, last year, TWh")
     f["total_growth_pct"] = pct_fact(tl / tb - 1, "total generation, last year vs base year")
-    f["total_add_twh"] = fact(round(tl - tb, 3), fmt_num(tl - tb), "added generation, TWh")
+    # Added TWh and shares of the increase use the whole-TWh numbers the page shows, so a reader's
+    # subtraction matches. Other percentages and multiples use the unrounded data.
+    add_total = shown(tl) - shown(tb)
+    f["total_add_twh"] = fact(
+        add_total, fmt_num(add_total), "added generation, TWh (rounded totals)"
+    )
 
     sb, sl = year("solar", yb), year("solar", yl)
     f["solar_base_twh"] = fact(round(sb, 3), fmt_num(sb), "solar generation, base year, TWh")
     f["solar_last_twh"] = fact(round(sl, 3), fmt_num(sl), "solar generation, last year, TWh")
     f["solar_mult"] = fact(round(sl / sb, 6), fmt_mult(sl / sb), "solar, last year / base year")
-    f["solar_add_twh"] = fact(round(sl - sb, 3), fmt_num(sl - sb), "added solar, TWh")
+    add_solar = shown(sl) - shown(sb)
+    f["solar_add_twh"] = fact(add_solar, fmt_num(add_solar), "added solar, TWh (rounded totals)")
     f["solar_share_base"] = pct_fact(share("solar", yb), "solar share of generation, base year")
     f["solar_share_last"] = pct_fact(share("solar", yl), "solar share of generation, last year")
     f["solar_of_growth"] = pct_fact(
-        (sl - sb) / (tl - tb), "solar's added TWh as a share of all added TWh, base to last year"
+        add_solar / add_total, "solar's added TWh as a share of all added TWh, base to last year"
     )
     i_rec = max(range(len(months)), key=lambda i: (c["solar"][i], months[i]))
     f["solar_record_twh"] = fact(
@@ -210,10 +229,21 @@ def compute_facts(wide: pl.DataFrame) -> dict[str, dict]:
     cb, cl, cp = year("coal", yb), year("coal", yl), year("coal", yp)
     f["coal_base_twh"] = fact(round(cb, 3), fmt_num(cb), "coal generation, base year, TWh")
     f["coal_last_twh"] = fact(round(cl, 3), fmt_num(cl), "coal generation, last year, TWh")
-    f["coal_add_twh"] = fact(round(cl - cb, 3), fmt_num(abs(cl - cb)), "coal change, TWh (signed)")
+    add_coal = shown(cl) - shown(cb)
+    f["coal_add_twh"] = fact(
+        add_coal, fmt_num(abs(add_coal)), "coal change, TWh (signed, rounded totals)"
+    )
     f["coal_change_pct"] = pct_fact(cl / cb - 1, "coal change, base to last year (signed)")
     f["coal_of_growth"] = pct_fact(
-        (cl - cb) / (tl - tb), "coal's change as a share of all added TWh (signed)"
+        add_coal / add_total, "coal's change as a share of all added TWh (signed)"
+    )
+    dips = [
+        y
+        for y in full
+        if str(int(y) - 1) in full and year("coal", y) < year("coal", str(int(y) - 1))
+    ]
+    f["coal_dip_years"] = fact(
+        [int(y) for y in dips], _join_and(dips), "complete years in which coal fell year on year"
     )
     f["coal_prev_twh"] = fact(round(cp, 3), fmt_num(cp), "coal generation, year before last, TWh")
     f["coal_yoy_pct"] = pct_fact(cl / cp - 1, "coal, last year vs the year before (signed)")
@@ -295,5 +325,9 @@ def build_doc(wide: pl.DataFrame, sources: list[dict]) -> dict:
 
 
 def build() -> dict:
-    wide = wide_from_long(read_india(raw_path()))
-    return build_doc(wide, common.load_sources("grid"))
+    """Build the document from the raw file, refusing one that is not the recorded download."""
+    sources = common.load_sources("grid")
+    path = raw_path()
+    if common.sha256_file(path) != sources[0]["sha256"]:
+        raise common.ContractError(f"{path.name} differs from the recorded SHA-256; fetch again")
+    return build_doc(wide_from_long(read_india(path)), sources)

@@ -28,6 +28,8 @@ SOURCES = [
         "bytes": 1,
     }
 ]
+SOURCE_FILE = common.SOURCES_DIR / "grid.json"
+RAW = common.RAW_DIR / "grid" / grid.RAW_NAME
 
 
 @pytest.fixture(scope="module")
@@ -122,6 +124,52 @@ def test_coal_facts_are_unsigned_in_display_and_signed_in_value(doc):
     assert f["clean_share_last"]["display"] == "31.1%"  # (41 x 12 + 12) / 1620
 
 
+def test_coal_dip_years_lists_the_complete_years_coal_fell(doc, wide):
+    f = doc["facts"]["coal_dip_years"]
+    assert f["value"] == [2025] and f["display"] == "2025"  # 1,200 -> 1,080 TWh
+    rising = wide.with_columns(
+        pl.when(pl.col("month") >= "2025-01").then(pl.col("coal") + 20).otherwise(pl.col("coal"))
+        .alias("coal"), pl.when(pl.col("month") >= "2025-01").then(pl.col("total") + 20)
+        .otherwise(pl.col("total")).alias("total"),
+    )  # fmt: skip
+    assert grid.compute_facts(rising)["coal_dip_years"]["display"] == "none"
+    assert grid._join_and(["2020", "2022", "2025"]) == "2020, 2022 and 2025"
+    assert grid._join_and(["2020", "2025"]) == "2020 and 2025"
+
+
+def _shown(display: str) -> float:
+    return float(display.replace(",", "").rstrip("%"))
+
+
+def test_added_twh_is_the_difference_of_the_numbers_the_page_shows(wide):
+    """Rounding each total first would make 241 - 120 = 121 while the exact gap rounds to 120."""
+    bump = {"2024-01": 0.4, "2025-01": 0.6}  # fractions that round the wrong way
+    cols = ("coal", "solar", "clean", "total")
+    mult = {"coal": 1, "solar": 1, "clean": 1, "total": 2}
+
+    def shift(c: str) -> pl.Expr:
+        e = pl.col(c)
+        for m, d in bump.items():
+            e = pl.when(pl.col("month") == m).then(pl.col(c) + d * mult[c]).otherwise(e)
+        return e.alias(c)
+
+    f = grid.compute_facts(wide.with_columns(*(shift(c) for c in cols)))
+    d = {k: v["display"] for k, v in f.items()}
+    for name in ("total", "solar", "coal"):
+        base, last = _shown(d[f"{name}_base_twh"]), _shown(d[f"{name}_last_twh"])
+        assert abs(last - base) == _shown(d[f"{name}_add_twh"]), name
+    # ... and the exact differences would not have matched, so the test is not vacuous
+    assert round(f["solar_last_twh"]["value"] - f["solar_base_twh"]["value"]) != _shown(
+        d["solar_last_twh"]
+    ) - _shown(d["solar_base_twh"])
+    assert f["solar_of_growth"]["value"] == pytest.approx(
+        _shown(d["solar_add_twh"]) / _shown(d["total_add_twh"]), abs=1e-6
+    )
+    assert f["coal_of_growth"]["value"] == pytest.approx(
+        -_shown(d["coal_add_twh"]) / _shown(d["total_add_twh"]), abs=1e-6
+    )
+
+
 def test_year_to_date_compares_the_same_months(doc):
     f = doc["facts"]
     assert f["ytd_label"]["display"] == "January to March"
@@ -152,6 +200,12 @@ def test_every_fact_has_value_display_and_what(doc):
         assert f["display"].strip() and f["what"].strip(), key
 
 
+def test_clean_series_label_does_not_leave_out_other_renewables(doc):
+    label = doc["series"]["clean"]["label"]
+    assert "bio" not in label and "wind" not in label  # a list would be incomplete
+    assert label == "Clean (non-fossil)"
+
+
 def test_document_passes_the_contract(doc):
     common.validate_story(doc)
     assert doc["id"] == "grid" and doc["x"] == "month"
@@ -176,7 +230,8 @@ def test_build_and_fetch_use_the_patched_paths(tmp_path, monkeypatch):
     (raw_dir / "grid").mkdir(parents=True)
     shutil.copy(FIXTURE, raw_dir / "grid" / grid.RAW_NAME)
     monkeypatch.setattr(common, "RAW_DIR", raw_dir)
-    monkeypatch.setattr(common, "load_sources", lambda story_id: SOURCES)
+    recorded = [{**SOURCES[0], "sha256": common.sha256_file(FIXTURE)}]
+    monkeypatch.setattr(common, "load_sources", lambda story_id: recorded)
     built = grid.build()
     common.validate_story(built)
     assert built["facts"]["year_last"]["display"] == "2025"
@@ -190,8 +245,27 @@ def test_build_and_fetch_use_the_patched_paths(tmp_path, monkeypatch):
     monkeypatch.setattr(common, "download", fake_download)
     (src,) = grid.fetch()
     assert src.licence == "CC BY 4.0" and src.licence_url == grid.LICENCE_URL
-    assert src.url == grid.DATASET_URL and src.bytes == FIXTURE.stat().st_size
+    assert src.url == grid.CSV_URL and src.bytes == FIXTURE.stat().st_size  # the file itself
     assert src.sha256 == common.sha256_file(FIXTURE)
+
+
+def test_build_refuses_a_raw_file_that_is_not_the_recorded_download(tmp_path, monkeypatch):
+    raw_dir = tmp_path / "raw"
+    (raw_dir / "grid").mkdir(parents=True)
+    shutil.copy(FIXTURE, raw_dir / "grid" / grid.RAW_NAME)
+    monkeypatch.setattr(common, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(common, "load_sources", lambda story_id: SOURCES)  # sha256 is all zeros
+    with pytest.raises(common.ContractError, match="SHA-256"):
+        grid.build()
+
+
+@pytest.mark.skipif(not SOURCE_FILE.exists(), reason="data/sources/grid.json not recorded yet")
+def test_recorded_source_is_the_downloaded_csv_and_matches_the_raw_file():
+    (src,) = json.loads(SOURCE_FILE.read_text(encoding="utf-8"))
+    assert src["url"] == grid.CSV_URL
+    assert src["licence"] == "CC BY 4.0" and src["licence_url"] == grid.LICENCE_URL
+    if RAW.exists():
+        assert common.sha256_file(RAW) == src["sha256"] and RAW.stat().st_size == src["bytes"]
 
 
 # --- the claims the page makes in words ------------------------------------------------------
@@ -209,6 +283,10 @@ def test_directional_claims_in_the_prose_hold_in_the_real_data():
     assert v["coal_add_twh"] > 0 and v["coal_change_pct"] > 0  # coal rose over the period
     assert v["coal_add_twh"] > v["solar_add_twh"]  # coal added more than solar did
     assert v["coal_yoy_pct"] < 0  # ... but fell in the last complete year
+    dips = v["coal_dip_years"]  # "with dips in ...": at least one, and the last year is one
+    assert (
+        dips and v["year_last"] in dips and all(v["year_base"] < y <= v["year_last"] for y in dips)
+    )
     assert v["coal_share_last"] < v["coal_share_base"]
     assert v["clean_share_last"] > v["clean_share_base"]
     assert v["ytd_coal_pct"] > 0 and v["ytd_total_pct"] > v["ytd_coal_pct"]
@@ -238,3 +316,27 @@ def test_page_has_focusable_steps_and_a_noscript_with_bound_facts():
     assert 'href="data/grid.json"' in noscript.group(1)
     assert len(re.findall(r'data-fact="grid\.\w+"', noscript.group(1))) >= 8
     assert 'href="index.html"' in html and 'data-story="grid"' in html
+
+
+@pytest.mark.skipif(not PAGE.exists(), reason="public/grid.html not written yet")
+def test_footer_links_the_dataset_page_and_the_csv_that_was_downloaded():
+    foot = PAGE.read_text(encoding="utf-8").split("<footer", 1)[1]
+    assert f'href="{grid.DATASET_URL}"' in foot and f'href="{grid.CSV_URL}"' in foot
+    assert f'href="{grid.LICENCE_URL}"' in foot
+
+
+@pytest.mark.skipif(not (PAGE.exists() and DATA.exists()), reason="page or data not built yet")
+def test_page_shows_added_twh_that_subtract_cleanly():
+    html = PAGE.read_text(encoding="utf-8")
+    facts = json.loads(DATA.read_text(encoding="utf-8"))["facts"]
+
+    def shown(key: str) -> int:
+        return int(facts[key]["display"].replace(",", ""))
+
+    for name in ("total", "solar", "coal"):
+        assert abs(shown(f"{name}_last_twh") - shown(f"{name}_base_twh")) == shown(
+            f"{name}_add_twh"
+        )
+        if name != "total":  # the page prints the solar and coal figures
+            assert f'data-fact="grid.{name}_add_twh">{facts[f"{name}_add_twh"]["display"]}<' in html
+    assert "Coal did not fall" not in html  # it fell in two of the years; the heading says so

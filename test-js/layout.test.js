@@ -36,3 +36,12 @@ test("placeAnnotation flips to stay inside the box", () => {
   const c = placeAnnotation(100, 22, ["Top"], box);
   assert.ok(c.y > 22);
 });
+
+test("nudgeLabels never leaves [top, bottom], shrinking the gap when labels cannot all fit", () => {
+  const crowded = nudgeLabels([5, 6, 7, 8, 9, 10], 14, 20, 60); // 6 labels, 40 px: gap shrinks to 8
+  for (const y of crowded) assert.ok(y >= 20 - 1e-9 && y <= 60 + 1e-9, String(y));
+  const sorted = [...crowded].sort((a, b) => a - b);
+  for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i] - sorted[i - 1] > 0);
+  assert.deepEqual(crowded, [...crowded].sort((a, b) => a - b)); // order preserved
+  for (const y of nudgeLabels([-50, 400, 120], 14, 20, 300)) assert.ok(y >= 20 && y <= 300);
+});

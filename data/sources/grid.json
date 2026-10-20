@@ -1,7 +1,7 @@
 [
   {
     "name": "Ember monthly electricity data",
-    "url": "https://ember-energy.org/data/monthly-electricity-data/",
+    "url": "https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/monthly_full_release_long_format.csv",
     "licence": "CC BY 4.0",
     "licence_url": "https://ember-energy.org/creative-commons/",
     "retrieved": "2026-10-20",
