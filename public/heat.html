@@ -6,7 +6,7 @@
     <title>India's heat: are the metros getting more very hot days?</title>
     <meta
       name="description"
-      content="Daily highs in eight Indian cities from 1980 to 2025 (ERA5-Land reanalysis via Open-Meteo): how many very hot days, when they come, and whether there is a measurable change. Data: Open-Meteo, CC BY 4.0."
+      content="Daily highs in Indian metros from 1980 to 2025 (a weather reanalysis via Open-Meteo): how many very hot days, when they come, and whether there is a clear change. Data: Open-Meteo."
     />
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="css/site.css" />
@@ -16,9 +16,9 @@
       <p class="story-head__kicker"><a href="index.html">Data stories on India</a></p>
       <h1>India's heat: are the metros getting more very hot days?</h1>
       <p class="story-head__dek">
-        Hot days in <span data-fact="heat.n_cities">8</span> cities from 1980 to 2025, counted from the <span data-fact="heat.model">ERA5-Land</span> reanalysis, with the trend tested rather than assumed. Scroll down.
+        Hot days in <span data-fact="heat.n_cities">8</span> cities from <span data-fact="heat.first_year">1980</span> to <span data-fact="heat.last_year">2025</span>, counted from the <span data-fact="heat.model">ERA5-Land</span> reanalysis, with the trend tested rather than assumed. In short: no clear rise in any series, and a fall in <span data-fact="heat.n_fall">1</span> to <span data-fact="heat.sen_n_fall">4</span> of them, depending on how the uncertainty is measured. Scroll down.
       </p>
-      <p class="story-head__byline">Data: Open-Meteo Historical Weather API (CC BY 4.0)</p>
+      <p class="story-head__byline">Data: Open-Meteo Historical Weather API (<span data-ref>CC BY 4.0</span>)</p>
     </header>
 
     <noscript>
@@ -29,20 +29,20 @@
       <ul>
         <li>Delhi's days at <span data-fact="heat.thr_40">40 °C</span> averaged <span data-fact="heat.delhi_40_early">37.7</span> a year over <span data-fact="heat.early_span">1980–1999</span> and <span data-fact="heat.delhi_40_late">30.2</span> over <span data-fact="heat.late_span">2006–2025</span>; the trend is <span data-fact="heat.delhi_40_slope">−3.3</span> days per decade (interval <span data-fact="heat.delhi_40_ci">−5.7 to −0.7</span>), a <span data-fact="heat.delhi_40_verdict">fall</span> under the stated rule.</li>
         <li>At <span data-fact="heat.thr_35">35 °C</span> Delhi's trend is <span data-fact="heat.delhi_35_slope">−2.1</span> days per decade (interval <span data-fact="heat.delhi_35_ci">−5.0 to +3.3</span>): <span data-fact="heat.delhi_35_verdict">no clear change</span>.</li>
-        <li>Of <span data-fact="heat.n_tested">14</span> testable city and threshold series, <span data-fact="heat.n_rise">0</span> show a rise, <span data-fact="heat.n_fall">1</span> a fall and <span data-fact="heat.n_none">13</span> no clear change.</li>
+        <li>Of <span data-fact="heat.n_tested">12</span> testable city and threshold series, under the stated block interval <span data-fact="heat.n_rise">0</span> show a rise, <span data-fact="heat.n_fall">1</span> a fall and <span data-fact="heat.n_none">11</span> no clear change. Under an interval that treats years as independent: <span data-fact="heat.sen_n_rise">0</span> rises, <span data-fact="heat.sen_n_fall">4</span> falls (<span data-fact="heat.sen_fall_series">Chennai ≥35 °C, Nagpur ≥35 °C, Delhi ≥40 °C and Hyderabad ≥40 °C</span>) and <span data-fact="heat.sen_n_none">8</span> no clear change. No clear change is not proof of no change.</li>
         <li>Before the monsoon the hottest city is <span data-fact="heat.pre_monsoon_first">Nagpur</span> (<span data-fact="heat.pre_monsoon_first_c">38.8 °C</span>); <span data-fact="heat.zero_40_cities">Mumbai and Bengaluru</span> never reach <span data-fact="heat.thr_40">40 °C</span>.</li>
         <li>The data is the <span data-fact="heat.model">ERA5-Land</span> reanalysis, about <span data-fact="heat.grid_km">9 km</span> grid cells, one point per city: not station readings.</li>
       </ul>
     </noscript>
 
     <main class="scrolly">
-      <figure class="scrolly__graphic" id="chart" aria-live="polite"></figure>
+      <figure class="scrolly__graphic" id="chart"></figure>
       <div class="scrolly__steps">
         <section class="step" tabindex="0">
           <div class="step__card">
             <h2>Start with Delhi's very hot days</h2>
             <p>
-              A very hot day here is one with a daily high of <span data-fact="heat.thr_40">40 °C</span> or more. Delhi averaged <span data-fact="heat.delhi_40_mean">34.2</span> such days a year across 1980 to 2025, but the count swings hard: <span data-fact="heat.delhi_40_max">63</span> in <span data-fact="heat.delhi_40_max_year">2010</span>, only <span data-fact="heat.delhi_40_min">10</span> in <span data-fact="heat.delhi_40_min_year">2020</span>. The figures come from <span data-fact="heat.model">ERA5-Land</span>, a weather-model reanalysis rather than thermometer readings; the caveats come near the end.
+              A very hot day here is one with a daily high of <span data-fact="heat.thr_40">40 °C</span> or more. Delhi averaged <span data-fact="heat.delhi_40_mean">34.2</span> such days a year across <span data-fact="heat.first_year">1980</span> to <span data-fact="heat.last_year">2025</span>, but the count swings hard: <span data-fact="heat.delhi_40_max">63</span> in <span data-fact="heat.delhi_40_max_year">2010</span>, only <span data-fact="heat.delhi_40_min">10</span> in <span data-fact="heat.delhi_40_min_year">2020</span>. The figures come from <span data-fact="heat.model">ERA5-Land</span>, a weather-model reanalysis rather than thermometer readings; the caveats come near the end.
             </p>
           </div>
         </section>
@@ -81,10 +81,10 @@
           <div class="step__card">
             <h2>Which city is hottest depends on the season</h2>
             <p>
-              Using the Met department's four seasons and each city's mean daily high: before the monsoon (March to May) it is <span data-fact="heat.pre_monsoon_first">Nagpur</span> at <span data-fact="heat.pre_monsoon_first_c">38.8 °C</span>, with <span data-fact="heat.pre_monsoon_second">Ahmedabad</span> next at <span data-fact="heat.pre_monsoon_second_c">37.8 °C</span>. That is the one clear call. In the monsoon months (June to September) it is <span data-fact="heat.monsoon_first">Delhi</span> at <span data-fact="heat.monsoon_first_c">34.3 °C</span>, just ahead of <span data-fact="heat.monsoon_second">Chennai</span> at <span data-fact="heat.monsoon_second_c">34.0 °C</span>. After the monsoon (October to December) it is <span data-fact="heat.post_monsoon_first">Ahmedabad</span> at <span data-fact="heat.post_monsoon_first_c">31.3 °C</span>, then <span data-fact="heat.post_monsoon_second">Mumbai</span> at <span data-fact="heat.post_monsoon_second_c">31.0 °C</span>. In winter (January and February) it is <span data-fact="heat.winter_first">Hyderabad</span> at <span data-fact="heat.winter_first_c">30.0 °C</span>, then <span data-fact="heat.winter_second">Mumbai</span> at <span data-fact="heat.winter_second_c">29.8 °C</span>.
+              Using the Met department's <span data-fact="heat.n_seasons">4</span> seasons and each city's mean daily high: before the monsoon (March to May) it is <span data-fact="heat.pre_monsoon_first">Nagpur</span> at <span data-fact="heat.pre_monsoon_first_c">38.8 °C</span>, with <span data-fact="heat.pre_monsoon_second">Ahmedabad</span> next at <span data-fact="heat.pre_monsoon_second_c">37.8 °C</span>. That is the only clear call. In the monsoon months (June to September) it is <span data-fact="heat.monsoon_first">Delhi</span> at <span data-fact="heat.monsoon_first_c">34.3 °C</span>, just ahead of <span data-fact="heat.monsoon_second">Chennai</span> at <span data-fact="heat.monsoon_second_c">34.0 °C</span>. After the monsoon (October to December) it is <span data-fact="heat.post_monsoon_first">Ahmedabad</span> at <span data-fact="heat.post_monsoon_first_c">31.3 °C</span>, then <span data-fact="heat.post_monsoon_second">Mumbai</span> at <span data-fact="heat.post_monsoon_second_c">31.0 °C</span>. In winter (January and February) it is <span data-fact="heat.winter_first">Hyderabad</span> at <span data-fact="heat.winter_first_c">30.0 °C</span>, then <span data-fact="heat.winter_second">Mumbai</span> at <span data-fact="heat.winter_second_c">29.8 °C</span>.
             </p>
             <p>
-              Outside the pre-monsoon the leader's margin is at most <span data-fact="heat.narrow_gap">0.3 °C</span>, well inside what a model's own bias could hide, so read those three as near ties. The chart shows the pre-monsoon mean high, year by year.
+              Outside the pre-monsoon the leader's margin is at most <span data-fact="heat.narrow_gap">0.3 °C</span>, well inside what a model's own bias could hide, so read those <span data-fact="heat.n_near_tie">3</span> as near ties. The chart shows the pre-monsoon mean high, year by year.
             </p>
           </div>
         </section>
@@ -93,22 +93,37 @@
           <div class="step__card">
             <h2>Has it changed? Delhi first</h2>
             <p>
-              Years swing too much to judge by eye, so the trend is a number with an uncertainty. The rule was fixed before looking: a change counts as a rise or a fall only if the <span data-fact="heat.confidence">95%</span> interval of the slope lies wholly above or below zero. The slope is Theil&ndash;Sen, the median slope across every pair of years, which a few freak years cannot drag far. The interval comes from resampling blocks of neighbouring years.
+              Years swing too much to judge by eye, so the trend is a number with an uncertainty. The rule was chosen when the analysis was written and kept after the results came in (it was not independently pre-registered): a change counts as a rise or a fall only if the <span data-fact="heat.confidence">95%</span> interval of the slope lies wholly above or below zero. The slope is Theil&ndash;Sen, the median slope across every pair of years, which a few freak years cannot drag far. The interval comes from resampling blocks of neighbouring years.
             </p>
             <p>
               Delhi's <span data-fact="heat.thr_40">40 °C</span> days averaged <span data-fact="heat.delhi_40_early">37.7</span> a year over <span data-fact="heat.early_span">1980–1999</span> and <span data-fact="heat.delhi_40_late">30.2</span> over <span data-fact="heat.late_span">2006–2025</span>. The trend is <span data-fact="heat.delhi_40_slope">−3.3</span> days per decade, interval <span data-fact="heat.delhi_40_ci">−5.7 to −0.7</span>: wholly below zero, so the rule's call is a <span data-fact="heat.delhi_40_verdict">fall</span>. At <span data-fact="heat.thr_35">35 °C</span> the averages are <span data-fact="heat.delhi_35_early">96.5</span> and <span data-fact="heat.delhi_35_late">91.4</span>, the slope <span data-fact="heat.delhi_35_slope">−2.1</span>, the interval <span data-fact="heat.delhi_35_ci">−5.0 to +3.3</span>. That includes zero, so the call is: <span data-fact="heat.delhi_35_verdict">no clear change</span>.
+            </p>
+            <p>
+              Treat the Delhi fall at <span data-fact="heat.thr_40">40 °C</span> with care. It is one of <span data-fact="heat.n_tested">12</span> series tested at <span data-fact="heat.confidence">95%</span>, and across that many tests the chance that at least one clears the bar by luck alone is about <span data-fact="heat.chance_any">46%</span>.
             </p>
           </div>
         </section>
 
         <section class="step" tabindex="0">
           <div class="step__card">
-            <h2>The other metros: no rise anywhere</h2>
+            <h2>The other metros: no clear rise anywhere</h2>
             <p>
-              Across <span data-fact="heat.n_cities">8</span> cities and both thresholds, <span data-fact="heat.n_tested">14</span> of <span data-fact="heat.n_series">16</span> series have enough hot days to test; <span data-fact="heat.rare_series">Mumbai ≥40 °C and Bengaluru ≥40 °C</span> are too rare. Under the rule, <span data-fact="heat.n_rise">0</span> show a rise, <span data-fact="heat.n_fall">1</span> shows a fall (<span data-fact="heat.fall_series">Delhi ≥40 °C</span>) and <span data-fact="heat.n_none">13</span> show no clear change. In <span data-fact="heat.n_edge">2</span> of those the interval ends exactly at zero from below: leaning down, but not clearing the bar.
+              Across <span data-fact="heat.n_cities">8</span> cities and both thresholds, <span data-fact="heat.n_tested">12</span> of <span data-fact="heat.n_series">16</span> series have a hot day in at least <span data-fact="heat.min_nonzero_share">50%</span> of years and can be tested; <span data-fact="heat.sparse_series">Mumbai ≥40 °C, Kolkata ≥40 °C, Chennai ≥40 °C and Bengaluru ≥40 °C</span> are too sparse, so they are left out. Under the stated block interval, <span data-fact="heat.n_rise">0</span> show a rise, <span data-fact="heat.n_fall">1</span> shows a fall (<span data-fact="heat.fall_series">Delhi ≥40 °C</span>) and <span data-fact="heat.n_none">11</span> show no clear change. In <span data-fact="heat.n_edge">2</span> of those the interval ends exactly at zero from below: leaning down, but not clearing the bar.
             </p>
             <p>
-              The looser Mann&ndash;Kendall rank test flags <span data-fact="heat.n_mk_flagged">5</span> series at a p-value below <span data-fact="heat.mk_alpha">0.05</span>, and <span data-fact="heat.n_mk_up">0</span> of them are upward. So this data shows no rise in very hot days in any of these cities, and some series lean the other way. The footer lists every result. The chart draws each city's trend line at <span data-fact="heat.thr_35">35 °C</span>.
+              No clear change is absence of evidence, not evidence of no change. Some series drift up without clearing the bar: the late-period mean is above the early one in <span data-fact="heat.n_late_higher">3</span> of the <span data-fact="heat.n_tested">12</span> (<span data-fact="heat.late_higher_series">Mumbai ≥35 °C, Kolkata ≥35 °C and Bengaluru ≥35 °C</span>). The intervals are too wide to say whether those drifts are real. The closest to a rise is Mumbai at <span data-fact="heat.thr_35">35 °C</span>, whose independent-years interval runs from <span data-fact="heat.mumbai_35_sen_ci">0.0 to +1.6</span> days per decade, touching zero.
+            </p>
+          </div>
+        </section>
+
+        <section class="step" tabindex="0">
+          <div class="step__card">
+            <h2>Does the method change the answer?</h2>
+            <p>
+              For the falls, yes; for the rises, no. The block bootstrap was chosen as the cautious option; the autocorrelation between neighbouring years in the detrended yearly counts was measured afterwards and is small, from <span data-fact="heat.ac_min">−0.19</span> to <span data-fact="heat.ac_max">+0.23</span>. An interval that assumes independent years (Sen's rank-based interval) calls <span data-fact="heat.sen_n_rise">0</span> rises, <span data-fact="heat.sen_n_fall">4</span> falls (<span data-fact="heat.sen_fall_series">Chennai ≥35 °C, Nagpur ≥35 °C, Delhi ≥40 °C and Hyderabad ≥40 °C</span>) and <span data-fact="heat.sen_n_none">8</span> with no clear change, against <span data-fact="heat.n_fall">1</span> fall under the block interval. Only <span data-fact="heat.fall_both_series">Delhi ≥40 °C</span> is a fall under both. So the count of falls is <span data-fact="heat.n_fall">1</span> to <span data-fact="heat.sen_n_fall">4</span> depending on the method, and the count of rises is <span data-fact="heat.n_rise">0</span> under both.
+            </p>
+            <p>
+              The looser Mann&ndash;Kendall rank test flags <span data-fact="heat.n_mk_flagged">5</span> series at a p-value below <span data-fact="heat.mk_alpha">0.05</span>, and <span data-fact="heat.n_mk_up">0</span> of them are upward. With <span data-fact="heat.n_tested">12</span> tests, the expected number of false flags is <span data-fact="heat.chance_expected">0.6</span>, so some of the calls could be luck. The footer lists every result. The chart draws each city's trend line at <span data-fact="heat.thr_35">35 °C</span>.
             </p>
           </div>
         </section>
@@ -129,7 +144,7 @@
           <div class="step__card">
             <h2>What would settle it</h2>
             <p>
-              Three things would: daily highs from India Meteorological Department stations in the same cities, to check the model against; the same analysis on a measure that includes humidity, such as wet-bulb temperature; and more than one point per city, to show how much a single grid cell hides. Until then the careful reading is that this reanalysis shows no rise in very hot days in these cities between 1980 and 2025, and for Delhi at <span data-fact="heat.thr_40">40 °C</span> a fall.
+              These would: daily highs from India Meteorological Department stations in the same cities, to check the model against; the same analysis on a measure that includes humidity, such as wet-bulb temperature; and more than a single point per city, to show how much a single grid cell hides. Until then the careful reading is that this reanalysis shows no clear rise in very hot days in any of these series between <span data-fact="heat.first_year">1980</span> and <span data-fact="heat.last_year">2025</span>. It shows a fall for Delhi at <span data-fact="heat.thr_40">40 °C</span> under both intervals, and falls in <span data-fact="heat.sen_n_fall">4</span> series under the looser one. With <span data-fact="heat.n_tested">12</span> series tested, about <span data-fact="heat.chance_expected">0.6</span> false flags are expected, so even the falls deserve caution.
             </p>
           </div>
         </section>
@@ -145,61 +160,70 @@
       <p>
         Source: <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo
         Historical Weather API</a>, <code>models=era5_land</code>, daily
-        <code>temperature_2m_max</code>, one request per city for 1980-01-01 to 2025-12-31, time
+        <code>temperature_2m_max</code>, a separate request per city for <span data-fact="heat.start_date">1980-01-01</span> to <span data-fact="heat.end_date">2025-12-31</span>, time
         zone <code>Asia/Kolkata</code>, retrieved <span data-fact="heat.retrieved">20 October 2026</span>. Licence:
-        <a href="https://open-meteo.com/en/licence">Creative Commons Attribution 4.0 (CC BY 4.0)</a>;
+        <a href="https://open-meteo.com/en/licence"><span data-ref>Creative Commons Attribution 4.0 (CC BY 4.0)</span></a>;
         <a href="https://open-meteo.com/en/terms">terms</a> (free non-commercial use). Weather data by
         <a href="https://open-meteo.com/">Open-Meteo.com</a>. <span data-fact="heat.model">ERA5-Land</span> is the
-        Copernicus Climate Change Service land reanalysis: Mu&ntilde;oz Sabater, J. (2019),
-        <a href="https://doi.org/10.24381/cds.e2161bac">doi:10.24381/cds.e2161bac</a>. Generated
-        using Copernicus Climate Change Service information. Changes made: days counted and
-        trends fitted by this site; published as <a href="data/heat.json">data/heat.json</a>
-        (the request URLs and SHA-256 of each raw file are in the repository).
+        Copernicus Climate Change Service land reanalysis: <span data-ref>Mu&ntilde;oz Sabater, J. (2019)</span>,
+        <a href="https://doi.org/10.24381/cds.e2161bac"><span data-ref>doi:10.24381/cds.e2161bac</span></a>.
+        Contains modified Copernicus Climate Change Service information <span data-ref>2026</span>.
+        Neither the European Commission nor ECMWF is responsible for any use that may be made of
+        the Copernicus information or data it contains. Changes made: days counted and trends
+        fitted by this site; published as <a href="data/heat.json">data/heat.json</a>
+        (the request URLs and the <span data-ref>SHA-256</span> of each raw file are in the
+        repository).
       </p>
       <h3>Points used</h3>
       <p>
-        One point per city, at the city centre (latitude, longitude to four decimals). The service
-        answers with the centre of the nearest <span data-fact="heat.model">ERA5-Land</span> grid cell, shown in brackets. No
-        days were missing in any city (<span data-fact="heat.missing_total">0</span> missing).
+        A single point per city, at the city centre (latitude, longitude, as requested). The service
+        answers with the centre of the nearest <span data-fact="heat.model">ERA5-Land</span> grid cell, shown in brackets. Days
+        missing from the raw files, all cities together: <span data-fact="heat.missing_total">0</span>.
       </p>
       <ul>
-        <li>Delhi: 28.6139, 77.2090 (grid cell centre 28.6, 77.2; cell elevation 214 m)</li>
-        <li>Mumbai: 19.0760, 72.8777 (grid cell centre 19.1, 72.9; cell elevation 6 m)</li>
-        <li>Kolkata: 22.5726, 88.3639 (grid cell centre 22.6, 88.4; cell elevation 12 m)</li>
-        <li>Chennai: 13.0827, 80.2707 (grid cell centre 13.1, 80.2; cell elevation 12 m)</li>
-        <li>Bengaluru: 12.9716, 77.5946 (grid cell centre 13.0, 77.6; cell elevation 910 m)</li>
-        <li>Hyderabad: 17.3850, 78.4867 (grid cell centre 17.4, 78.5; cell elevation 505 m)</li>
-        <li>Ahmedabad: 23.0225, 72.5714 (grid cell centre 23.0, 72.6; cell elevation 53 m)</li>
-        <li>Nagpur: 21.1458, 79.0882 (grid cell centre 21.1, 79.1; cell elevation 311 m)</li>
+        <li>Delhi: <span data-fact="heat.delhi_point">28.6139, 77.2090</span> (grid cell centre <span data-fact="heat.delhi_cell">28.6, 77.2</span>; cell elevation <span data-fact="heat.delhi_elev">214 m</span>)</li>
+        <li>Mumbai: <span data-fact="heat.mumbai_point">19.0760, 72.8777</span> (grid cell centre <span data-fact="heat.mumbai_cell">19.1, 72.9</span>; cell elevation <span data-fact="heat.mumbai_elev">6 m</span>)</li>
+        <li>Kolkata: <span data-fact="heat.kolkata_point">22.5726, 88.3639</span> (grid cell centre <span data-fact="heat.kolkata_cell">22.6, 88.4</span>; cell elevation <span data-fact="heat.kolkata_elev">12 m</span>)</li>
+        <li>Chennai: <span data-fact="heat.chennai_point">13.0827, 80.2707</span> (grid cell centre <span data-fact="heat.chennai_cell">13.1, 80.2</span>; cell elevation <span data-fact="heat.chennai_elev">12 m</span>)</li>
+        <li>Bengaluru: <span data-fact="heat.bengaluru_point">12.9716, 77.5946</span> (grid cell centre <span data-fact="heat.bengaluru_cell">13.0, 77.6</span>; cell elevation <span data-fact="heat.bengaluru_elev">910 m</span>)</li>
+        <li>Hyderabad: <span data-fact="heat.hyderabad_point">17.3850, 78.4867</span> (grid cell centre <span data-fact="heat.hyderabad_cell">17.4, 78.5</span>; cell elevation <span data-fact="heat.hyderabad_elev">505 m</span>)</li>
+        <li>Ahmedabad: <span data-fact="heat.ahmedabad_point">23.0225, 72.5714</span> (grid cell centre <span data-fact="heat.ahmedabad_cell">23.0, 72.6</span>; cell elevation <span data-fact="heat.ahmedabad_elev">53 m</span>)</li>
+        <li>Nagpur: <span data-fact="heat.nagpur_point">21.1458, 79.0882</span> (grid cell centre <span data-fact="heat.nagpur_cell">21.1, 79.1</span>; cell elevation <span data-fact="heat.nagpur_elev">311 m</span>)</li>
       </ul>
       <h3>Method</h3>
       <ul>
         <li>
           A hot day has a daily maximum at or above the threshold (<span data-fact="heat.thr_35">35 °C</span> or
           <span data-fact="heat.thr_40">40 °C</span>; equal counts). Days are counted per calendar year in Asia/Kolkata
-          time. A year with more than 10 missing days would be left blank
+          time. A year with more than <span data-fact="heat.max_missing">10</span> missing days would be left blank
           rather than counted short.
         </li>
         <li>
           Trend: the Theil&ndash;Sen slope of yearly counts, in days per decade. Interval: a
-          moving-block bootstrap over years (blocks of 5 consecutive years,
-          2,000 resamples, fixed seed), <span data-fact="heat.confidence">95%</span> percentile
-          interval. Also reported: a two-sided Mann&ndash;Kendall p-value (tie-corrected, normal
-          approximation) and the means of two fixed periods,
+          moving-block bootstrap over years (blocks of <span data-fact="heat.block_years">5</span> consecutive years,
+          <span data-fact="heat.resamples">2,000</span> resamples, fixed seed), <span data-fact="heat.confidence">95%</span> percentile
+          interval. Block resampling was chosen as the cautious option; the measured
+          autocorrelation between neighbouring years in the detrended yearly counts turned out small, from <span data-fact="heat.ac_min">−0.19</span> to <span data-fact="heat.ac_max">+0.23</span>
+          across the tested series. Also reported: a Mann&ndash;Kendall p-value (both directions; tie-corrected, normal
+          approximation) and the means of the fixed periods,
           <span data-fact="heat.early_span">1980–1999</span> and <span data-fact="heat.late_span">2006–2025</span>.
         </li>
         <li>
-          Decision rule, stated in the code before any result was seen: a change is called a rise
-          (or a fall) only if the <span data-fact="heat.confidence">95%</span> interval of the slope lies entirely above
-          (or below) zero. If it includes zero the call is no clear change. Series averaging under
-          one hot day a year are too rare to test. The Mann&ndash;Kendall p-value is reported but
-          does not decide the call.
+          Decision rule, chosen when the analysis was written and kept after the results came in
+          (not independently pre-registered): a change is called a rise (or a fall) only if the <span data-fact="heat.confidence">95%</span> interval of the slope lies entirely above (or below) zero. If it includes zero the call
+          is no clear change. A series with a hot day in fewer than <span data-fact="heat.min_nonzero_share">50%</span> of its years is too sparse to
+          test (<span data-fact="heat.n_sparse">4</span> series: <span data-fact="heat.sparse_series">Mumbai ≥40 °C, Kolkata ≥40 °C, Chennai ≥40 °C and Bengaluru ≥40 °C</span>); their interval would
+          be a flat zero. The Mann&ndash;Kendall p-value is reported but does not decide the call.
         </li>
         <li>
-          <span data-fact="heat.n_tested">14</span> series were tested, so at the <span data-fact="heat.confidence">95%</span> level about
-          one in twenty would flag by chance alone. A textbook interval that treats years as
-          independent is narrower than the block interval used here and would call more of these
-          series falls; it finds no rise either.
+          <span data-fact="heat.n_tested">12</span> series were tested, so at the <span data-fact="heat.confidence">95%</span> level the expected number of false flags is
+          <span data-fact="heat.chance_expected">0.6</span>, and the chance of at least one is <span data-fact="heat.chance_any">46%</span> (if the series were independent
+          and trendless). Sen's rank-based interval, the textbook choice when years are treated as
+          independent, was computed as a second view, using the tie-corrected variance of the Kendall
+          statistic and z = <span data-fact="heat.sen_z">1.96</span>. It is narrower and calls <span data-fact="heat.sen_n_rise">0</span> rises, <span data-fact="heat.sen_n_fall">4</span> falls
+          (<span data-fact="heat.sen_fall_series">Chennai ≥35 °C, Nagpur ≥35 °C, Delhi ≥40 °C and Hyderabad ≥40 °C</span>) and <span data-fact="heat.sen_n_none">8</span> with no clear change.
+          The stated rule stays the block interval; the second interval was added after the results
+          to show how much the method matters, and the rule was not changed to fit it.
         </li>
         <li>
           Reanalysis is not station data: <span data-fact="heat.model">ERA5-Land</span> is a model on a grid of about
@@ -213,22 +237,22 @@
         Days a year at or above each threshold: early mean, late mean, then the trend.
       </p>
       <ul>
-        <li>Delhi <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.delhi_35_early">96.5</span> then <span data-fact="heat.delhi_35_late">91.4</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.delhi_35_slope">−2.1</span> days per decade, interval <span data-fact="heat.delhi_35_ci">−5.0 to +3.3</span>, Mann&ndash;Kendall p <span data-fact="heat.delhi_35_p">0.232</span>; call: <span data-fact="heat.delhi_35_verdict">no clear change</span>.</li>
-        <li>Mumbai <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.mumbai_35_early">6.8</span> then <span data-fact="heat.mumbai_35_late">8.9</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.mumbai_35_slope">+0.7</span> days per decade, interval <span data-fact="heat.mumbai_35_ci">−0.7 to +2.0</span>, Mann&ndash;Kendall p <span data-fact="heat.mumbai_35_p">0.126</span>; call: <span data-fact="heat.mumbai_35_verdict">no clear change</span>.</li>
-        <li>Kolkata <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.kolkata_35_early">47.0</span> then <span data-fact="heat.kolkata_35_late">49.1</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.kolkata_35_slope">−0.6</span> days per decade, interval <span data-fact="heat.kolkata_35_ci">−4.0 to +6.0</span>, Mann&ndash;Kendall p <span data-fact="heat.kolkata_35_p">0.719</span>; call: <span data-fact="heat.kolkata_35_verdict">no clear change</span>.</li>
-        <li>Chennai <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.chennai_35_early">89.2</span> then <span data-fact="heat.chennai_35_late">75.8</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.chennai_35_slope">−6.7</span> days per decade, interval <span data-fact="heat.chennai_35_ci">−10.0 to 0.0</span>, Mann&ndash;Kendall p <span data-fact="heat.chennai_35_p">0.003</span>; call: <span data-fact="heat.chennai_35_verdict">no clear change</span>.</li>
-        <li>Bengaluru <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.bengaluru_35_early">5.6</span> then <span data-fact="heat.bengaluru_35_late">6.7</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.bengaluru_35_slope">0.0</span> days per decade, interval <span data-fact="heat.bengaluru_35_ci">−1.2 to +1.1</span>, Mann&ndash;Kendall p <span data-fact="heat.bengaluru_35_p">0.841</span>; call: <span data-fact="heat.bengaluru_35_verdict">no clear change</span>.</li>
-        <li>Hyderabad <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.hyderabad_35_early">82.0</span> then <span data-fact="heat.hyderabad_35_late">75.9</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.hyderabad_35_slope">−3.3</span> days per decade, interval <span data-fact="heat.hyderabad_35_ci">−6.5 to +2.3</span>, Mann&ndash;Kendall p <span data-fact="heat.hyderabad_35_p">0.039</span>; call: <span data-fact="heat.hyderabad_35_verdict">no clear change</span>.</li>
-        <li>Ahmedabad <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.ahmedabad_35_early">119.7</span> then <span data-fact="heat.ahmedabad_35_late">110.3</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.ahmedabad_35_slope">−3.0</span> days per decade, interval <span data-fact="heat.ahmedabad_35_ci">−10.0 to +4.0</span>, Mann&ndash;Kendall p <span data-fact="heat.ahmedabad_35_p">0.185</span>; call: <span data-fact="heat.ahmedabad_35_verdict">no clear change</span>.</li>
-        <li>Nagpur <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.nagpur_35_early">100.0</span> then <span data-fact="heat.nagpur_35_late">94.6</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.nagpur_35_slope">−2.9</span> days per decade, interval <span data-fact="heat.nagpur_35_ci">−5.0 to +1.7</span>, Mann&ndash;Kendall p <span data-fact="heat.nagpur_35_p">0.025</span>; call: <span data-fact="heat.nagpur_35_verdict">no clear change</span>.</li>
-        <li>Delhi <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.delhi_40_early">37.7</span> then <span data-fact="heat.delhi_40_late">30.2</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.delhi_40_slope">−3.3</span> days per decade, interval <span data-fact="heat.delhi_40_ci">−5.7 to −0.7</span>, Mann&ndash;Kendall p <span data-fact="heat.delhi_40_p">0.014</span>; call: <span data-fact="heat.delhi_40_verdict">fall</span>.</li>
-        <li>Mumbai <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.mumbai_40_early">0.0</span> then <span data-fact="heat.mumbai_40_late">0.0</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.mumbai_40_slope">n/a</span> days per decade, interval <span data-fact="heat.mumbai_40_ci">n/a</span>, Mann&ndash;Kendall p <span data-fact="heat.mumbai_40_p">n/a</span>; call: <span data-fact="heat.mumbai_40_verdict">too rare to test</span>.</li>
-        <li>Kolkata <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.kolkata_40_early">0.9</span> then <span data-fact="heat.kolkata_40_late">1.6</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.kolkata_40_slope">0.0</span> days per decade, interval <span data-fact="heat.kolkata_40_ci">0.0 to 0.0</span>, Mann&ndash;Kendall p <span data-fact="heat.kolkata_40_p">0.670</span>; call: <span data-fact="heat.kolkata_40_verdict">no clear change</span>.</li>
-        <li>Chennai <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.chennai_40_early">1.6</span> then <span data-fact="heat.chennai_40_late">1.2</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.chennai_40_slope">0.0</span> days per decade, interval <span data-fact="heat.chennai_40_ci">0.0 to 0.0</span>, Mann&ndash;Kendall p <span data-fact="heat.chennai_40_p">0.150</span>; call: <span data-fact="heat.chennai_40_verdict">no clear change</span>.</li>
-        <li>Bengaluru <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.bengaluru_40_early">0.0</span> then <span data-fact="heat.bengaluru_40_late">0.0</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.bengaluru_40_slope">n/a</span> days per decade, interval <span data-fact="heat.bengaluru_40_ci">n/a</span>, Mann&ndash;Kendall p <span data-fact="heat.bengaluru_40_p">n/a</span>; call: <span data-fact="heat.bengaluru_40_verdict">too rare to test</span>.</li>
-        <li>Hyderabad <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.hyderabad_40_early">10.4</span> then <span data-fact="heat.hyderabad_40_late">6.0</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.hyderabad_40_slope">−1.8</span> days per decade, interval <span data-fact="heat.hyderabad_40_ci">−2.9 to 0.0</span>, Mann&ndash;Kendall p <span data-fact="heat.hyderabad_40_p">0.011</span>; call: <span data-fact="heat.hyderabad_40_verdict">no clear change</span>.</li>
-        <li>Ahmedabad <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.ahmedabad_40_early">37.0</span> then <span data-fact="heat.ahmedabad_40_late">30.1</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.ahmedabad_40_slope">−2.1</span> days per decade, interval <span data-fact="heat.ahmedabad_40_ci">−7.2 to +2.9</span>, Mann&ndash;Kendall p <span data-fact="heat.ahmedabad_40_p">0.142</span>; call: <span data-fact="heat.ahmedabad_40_verdict">no clear change</span>.</li>
-        <li>Nagpur <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.nagpur_40_early">49.5</span> then <span data-fact="heat.nagpur_40_late">43.2</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.nagpur_40_slope">−3.0</span> days per decade, interval <span data-fact="heat.nagpur_40_ci">−6.7 to +1.8</span>, Mann&ndash;Kendall p <span data-fact="heat.nagpur_40_p">0.059</span>; call: <span data-fact="heat.nagpur_40_verdict">no clear change</span>.</li>
+        <li>Delhi <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.delhi_35_early">96.5</span> then <span data-fact="heat.delhi_35_late">91.4</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.delhi_35_slope">−2.1</span> days per decade, block interval <span data-fact="heat.delhi_35_ci">−5.0 to +3.3</span>, independent-years interval <span data-fact="heat.delhi_35_sen_ci">−5.7 to +1.7</span>, Mann&ndash;Kendall p <span data-fact="heat.delhi_35_p">0.232</span>; call: <span data-fact="heat.delhi_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.delhi_35_sen_verdict">no clear change</span>).</li>
+        <li>Mumbai <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.mumbai_35_early">6.8</span> then <span data-fact="heat.mumbai_35_late">8.9</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.mumbai_35_slope">+0.7</span> days per decade, block interval <span data-fact="heat.mumbai_35_ci">−0.7 to +2.0</span>, independent-years interval <span data-fact="heat.mumbai_35_sen_ci">0.0 to +1.6</span>, Mann&ndash;Kendall p <span data-fact="heat.mumbai_35_p">0.126</span>; call: <span data-fact="heat.mumbai_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.mumbai_35_sen_verdict">no clear change</span>).</li>
+        <li>Kolkata <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.kolkata_35_early">47.0</span> then <span data-fact="heat.kolkata_35_late">49.1</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.kolkata_35_slope">−0.6</span> days per decade, block interval <span data-fact="heat.kolkata_35_ci">−4.0 to +6.0</span>, independent-years interval <span data-fact="heat.kolkata_35_sen_ci">−4.2 to +3.3</span>, Mann&ndash;Kendall p <span data-fact="heat.kolkata_35_p">0.719</span>; call: <span data-fact="heat.kolkata_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.kolkata_35_sen_verdict">no clear change</span>).</li>
+        <li>Chennai <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.chennai_35_early">89.2</span> then <span data-fact="heat.chennai_35_late">75.8</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.chennai_35_slope">−6.7</span> days per decade, block interval <span data-fact="heat.chennai_35_ci">−10.0 to 0.0</span>, independent-years interval <span data-fact="heat.chennai_35_sen_ci">−10.5 to −1.9</span>, Mann&ndash;Kendall p <span data-fact="heat.chennai_35_p">0.003</span>; call: <span data-fact="heat.chennai_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.chennai_35_sen_verdict">fall</span>).</li>
+        <li>Bengaluru <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.bengaluru_35_early">5.6</span> then <span data-fact="heat.bengaluru_35_late">6.7</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.bengaluru_35_slope">0.0</span> days per decade, block interval <span data-fact="heat.bengaluru_35_ci">−1.2 to +1.1</span>, independent-years interval <span data-fact="heat.bengaluru_35_sen_ci">−1.1 to +0.9</span>, Mann&ndash;Kendall p <span data-fact="heat.bengaluru_35_p">0.841</span>; call: <span data-fact="heat.bengaluru_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.bengaluru_35_sen_verdict">no clear change</span>).</li>
+        <li>Hyderabad <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.hyderabad_35_early">82.0</span> then <span data-fact="heat.hyderabad_35_late">75.9</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.hyderabad_35_slope">−3.3</span> days per decade, block interval <span data-fact="heat.hyderabad_35_ci">−6.5 to +2.3</span>, independent-years interval <span data-fact="heat.hyderabad_35_sen_ci">−6.7 to 0.0</span>, Mann&ndash;Kendall p <span data-fact="heat.hyderabad_35_p">0.039</span>; call: <span data-fact="heat.hyderabad_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.hyderabad_35_sen_verdict">no clear change</span>).</li>
+        <li>Ahmedabad <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.ahmedabad_35_early">119.7</span> then <span data-fact="heat.ahmedabad_35_late">110.3</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.ahmedabad_35_slope">−3.0</span> days per decade, block interval <span data-fact="heat.ahmedabad_35_ci">−10.0 to +4.0</span>, independent-years interval <span data-fact="heat.ahmedabad_35_sen_ci">−8.2 to +1.8</span>, Mann&ndash;Kendall p <span data-fact="heat.ahmedabad_35_p">0.185</span>; call: <span data-fact="heat.ahmedabad_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.ahmedabad_35_sen_verdict">no clear change</span>).</li>
+        <li>Nagpur <span data-fact="heat.thr_35">35 °C</span>: <span data-fact="heat.nagpur_35_early">100.0</span> then <span data-fact="heat.nagpur_35_late">94.6</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.nagpur_35_slope">−2.9</span> days per decade, block interval <span data-fact="heat.nagpur_35_ci">−5.0 to +1.7</span>, independent-years interval <span data-fact="heat.nagpur_35_sen_ci">−5.5 to −0.3</span>, Mann&ndash;Kendall p <span data-fact="heat.nagpur_35_p">0.025</span>; call: <span data-fact="heat.nagpur_35_verdict">no clear change</span> (independent-years call: <span data-fact="heat.nagpur_35_sen_verdict">fall</span>).</li>
+        <li>Delhi <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.delhi_40_early">37.7</span> then <span data-fact="heat.delhi_40_late">30.2</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.delhi_40_slope">−3.3</span> days per decade, block interval <span data-fact="heat.delhi_40_ci">−5.7 to −0.7</span>, independent-years interval <span data-fact="heat.delhi_40_sen_ci">−6.1 to −0.6</span>, Mann&ndash;Kendall p <span data-fact="heat.delhi_40_p">0.014</span>; call: <span data-fact="heat.delhi_40_verdict">fall</span> (independent-years call: <span data-fact="heat.delhi_40_sen_verdict">fall</span>).</li>
+        <li>Mumbai <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.mumbai_40_early">0.0</span> then <span data-fact="heat.mumbai_40_late">0.0</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.mumbai_40_slope">n/a</span> days per decade, block interval <span data-fact="heat.mumbai_40_ci">n/a</span>, independent-years interval <span data-fact="heat.mumbai_40_sen_ci">n/a</span>, Mann&ndash;Kendall p <span data-fact="heat.mumbai_40_p">n/a</span>; call: <span data-fact="heat.mumbai_40_verdict">too sparse to test</span> (independent-years call: <span data-fact="heat.mumbai_40_sen_verdict">too sparse to test</span>).</li>
+        <li>Kolkata <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.kolkata_40_early">0.9</span> then <span data-fact="heat.kolkata_40_late">1.6</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.kolkata_40_slope">n/a</span> days per decade, block interval <span data-fact="heat.kolkata_40_ci">n/a</span>, independent-years interval <span data-fact="heat.kolkata_40_sen_ci">n/a</span>, Mann&ndash;Kendall p <span data-fact="heat.kolkata_40_p">n/a</span>; call: <span data-fact="heat.kolkata_40_verdict">too sparse to test</span> (independent-years call: <span data-fact="heat.kolkata_40_sen_verdict">too sparse to test</span>).</li>
+        <li>Chennai <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.chennai_40_early">1.6</span> then <span data-fact="heat.chennai_40_late">1.2</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.chennai_40_slope">n/a</span> days per decade, block interval <span data-fact="heat.chennai_40_ci">n/a</span>, independent-years interval <span data-fact="heat.chennai_40_sen_ci">n/a</span>, Mann&ndash;Kendall p <span data-fact="heat.chennai_40_p">n/a</span>; call: <span data-fact="heat.chennai_40_verdict">too sparse to test</span> (independent-years call: <span data-fact="heat.chennai_40_sen_verdict">too sparse to test</span>).</li>
+        <li>Bengaluru <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.bengaluru_40_early">0.0</span> then <span data-fact="heat.bengaluru_40_late">0.0</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.bengaluru_40_slope">n/a</span> days per decade, block interval <span data-fact="heat.bengaluru_40_ci">n/a</span>, independent-years interval <span data-fact="heat.bengaluru_40_sen_ci">n/a</span>, Mann&ndash;Kendall p <span data-fact="heat.bengaluru_40_p">n/a</span>; call: <span data-fact="heat.bengaluru_40_verdict">too sparse to test</span> (independent-years call: <span data-fact="heat.bengaluru_40_sen_verdict">too sparse to test</span>).</li>
+        <li>Hyderabad <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.hyderabad_40_early">10.4</span> then <span data-fact="heat.hyderabad_40_late">6.0</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.hyderabad_40_slope">−1.8</span> days per decade, block interval <span data-fact="heat.hyderabad_40_ci">−2.9 to 0.0</span>, independent-years interval <span data-fact="heat.hyderabad_40_sen_ci">−3.3 to −0.3</span>, Mann&ndash;Kendall p <span data-fact="heat.hyderabad_40_p">0.011</span>; call: <span data-fact="heat.hyderabad_40_verdict">no clear change</span> (independent-years call: <span data-fact="heat.hyderabad_40_sen_verdict">fall</span>).</li>
+        <li>Ahmedabad <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.ahmedabad_40_early">37.0</span> then <span data-fact="heat.ahmedabad_40_late">30.1</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.ahmedabad_40_slope">−2.1</span> days per decade, block interval <span data-fact="heat.ahmedabad_40_ci">−7.2 to +2.9</span>, independent-years interval <span data-fact="heat.ahmedabad_40_sen_ci">−5.0 to +0.9</span>, Mann&ndash;Kendall p <span data-fact="heat.ahmedabad_40_p">0.142</span>; call: <span data-fact="heat.ahmedabad_40_verdict">no clear change</span> (independent-years call: <span data-fact="heat.ahmedabad_40_sen_verdict">no clear change</span>).</li>
+        <li>Nagpur <span data-fact="heat.thr_40">40 °C</span>: <span data-fact="heat.nagpur_40_early">49.5</span> then <span data-fact="heat.nagpur_40_late">43.2</span> days a year (<span data-fact="heat.early_span">1980–1999</span> then <span data-fact="heat.late_span">2006–2025</span>); slope <span data-fact="heat.nagpur_40_slope">−3.0</span> days per decade, block interval <span data-fact="heat.nagpur_40_ci">−6.7 to +1.8</span>, independent-years interval <span data-fact="heat.nagpur_40_sen_ci">−7.1 to 0.0</span>, Mann&ndash;Kendall p <span data-fact="heat.nagpur_40_p">0.059</span>; call: <span data-fact="heat.nagpur_40_verdict">no clear change</span> (independent-years call: <span data-fact="heat.nagpur_40_sen_verdict">no clear change</span>).</li>
       </ul>
     </footer>
     <script type="module" src="js/main.js"></script>

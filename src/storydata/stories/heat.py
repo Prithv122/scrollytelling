@@ -5,9 +5,12 @@ one request per city for the whole period, saved unmodified under ``data/raw/hea
 is a modelled reanalysis on a grid of about 9 km, not a set of station readings.
 
 Pure functions count hot days (``hot_days``), fit a Theil-Sen trend (``theil_sen``), bound it with
-a moving-block bootstrap over years (``bootstrap_interval``), run a Mann-Kendall test
-(``mann_kendall``) and compare two fixed periods (``period_mean``). ``fetch`` and ``build`` are
-thin wrappers that touch the network and the disk.
+a moving-block bootstrap over years (``bootstrap_interval``, the stated rule) and, as a check on
+how much the method matters, with Sen's rank-based interval that treats years as independent
+(``sen_interval``), run a Mann-Kendall test (``mann_kendall``), measure the lag-1 autocorrelation
+of the detrended counts (``lag1_autocorr``) and compare two fixed periods (``period_mean``).
+``fetch`` and ``build`` are thin wrappers that touch the network and the disk; ``build`` refuses a
+raw file whose SHA-256 differs from the one recorded when it was fetched.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ import math
 import random
 import time
 from pathlib import Path
+from statistics import NormalDist
 
 import httpx
 
@@ -53,7 +57,8 @@ CITIES: dict[str, tuple[str, float, float]] = {
     "nagpur": ("Nagpur", 21.1458, 79.0882),
 }
 
-# --- the analysis plan, fixed before the results were looked at ---------------------------
+# --- the analysis plan: chosen when the analysis was written, kept after the results came in.
+# It was not independently pre-registered.
 
 THRESHOLDS = (35, 40)  # degrees C; a hot day has a daily maximum >= the threshold (inclusive)
 FIRST_YEAR, LAST_YEAR = 1980, 2025
@@ -62,13 +67,13 @@ EARLY = (1980, 1999)  # the two fixed 20-year periods compared
 LATE = (2006, 2025)
 CONFIDENCE = 0.95
 BOOTSTRAP_RESAMPLES = 2000
-BLOCK_YEARS = 5  # moving-block length: keeps neighbouring years together (autocorrelation)
+BLOCK_YEARS = 5  # moving-block length: the cautious choice, keeps neighbouring years together
 SEED = 20261020
-RARE_MEAN_DAYS = 1.0  # fewer hot days a year than this on average over 1980-2025: too rare to test
+MIN_NONZERO_SHARE = 0.5  # a series needs a hot day in this share of its years, else too sparse
 DECISION_RULE = (
     "A change is called a rise (or a fall) only if the 95% interval of the Theil-Sen slope lies "
-    "entirely above (or below) zero. If it includes zero the call is no clear change. Series "
-    "averaging under one hot day a year are too rare to test."
+    "entirely above (or below) zero. If it includes zero the call is no clear change. A series "
+    "with a hot day in fewer than half of its years is too sparse to test."
 )
 SEASONS = {  # India Meteorological Department's four seasons, by calendar month
     "winter": ("Winter", (1, 2)),
@@ -136,6 +141,12 @@ def read_daily(path: Path) -> tuple[list[str], list[float | None]]:
     if len(times) != len(values):
         raise ValueError(f"{path.name}: time and value lists differ in length")
     return times, values
+
+
+def read_cell(path: Path) -> tuple[float, float, float]:
+    """Grid-cell centre (latitude, longitude) and elevation (m), as the service reports them."""
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return doc["latitude"], doc["longitude"], doc["elevation"]
 
 
 def days_in_year(year: int) -> int:
@@ -321,16 +332,84 @@ def mann_kendall(ys: list[float | None]) -> tuple[int, float]:
     return s, math.erfc(abs(z) / math.sqrt(2))
 
 
+def nonzero_share(counts: list[int | None]) -> float:
+    """Share of the non-null years that have at least one hot day."""
+    v = [c for c in counts if c is not None]
+    return sum(1 for c in v if c > 0) / len(v) if v else 0.0
+
+
+def lag1_autocorr(
+    years: list[int], counts: list[float | None], fit: tuple[float, float] | None
+) -> float | None:
+    """Lag-1 autocorrelation of the detrended counts (residuals about the fitted line).
+
+    Only pairs of consecutive calendar years with both values present are used for the
+    cross-product; the mean and variance use every residual. None when there is no fit or the
+    residuals do not vary.
+    """
+    if fit is None:
+        return None
+    slope, icpt = fit
+    res = {y: c - (icpt + slope * y) for y, c in zip(years, counts, strict=True) if c is not None}
+    if len(res) < 3:
+        return None
+    mean = sum(res.values()) / len(res)
+    den = sum((e - mean) ** 2 for e in res.values())
+    if den <= 1e-12:
+        return None
+    num = sum((res[y] - mean) * (res[y + 1] - mean) for y in res if y + 1 in res)
+    return num / den
+
+
+def sen_interval(
+    xs: list[float], ys: list[float | None], *, confidence: float = CONFIDENCE
+) -> tuple[float, float] | None:
+    """Sen's rank-based interval for the Theil-Sen slope, which treats the years as independent.
+
+    With N pairwise slopes sorted ascending and C = z * sqrt(Var(S)) (the tie-corrected Kendall
+    variance, as in ``mann_kendall``), the interval runs from the slope at rank (N - C) / 2 to the
+    slope at rank (N + C) / 2 + 1 (1-based, interpolated, clamped to the extremes).
+    """
+    pts = [(x, y) for x, y in zip(xs, ys, strict=True) if y is not None]
+    n = len(pts)
+    slopes = sorted(
+        (pts[j][1] - pts[i][1]) / (pts[j][0] - pts[i][0])
+        for i in range(n)
+        for j in range(i + 1, n)
+        if pts[j][0] != pts[i][0]
+    )
+    if not slopes:
+        return None
+    ties: dict[float, int] = {}
+    for _, y in pts:
+        ties[y] = ties.get(y, 0) + 1
+    var = (n * (n - 1) * (2 * n + 5) - sum(t * (t - 1) * (2 * t + 5) for t in ties.values())) / 18
+    c = NormalDist().inv_cdf(0.5 + confidence / 2) * math.sqrt(max(var, 0.0))
+    last = len(slopes) - 1
+
+    def at(rank: float) -> float:
+        pos = min(max(rank - 1, 0.0), float(last))
+        lo = math.floor(pos)
+        hi = min(lo + 1, last)
+        return slopes[lo] + (slopes[hi] - slopes[lo]) * (pos - lo)
+
+    n_slopes = len(slopes)
+    return at((n_slopes - c) / 2) + 0.0, at((n_slopes + c) / 2 + 1) + 0.0
+
+
 def period_mean(years: list[int], values: list[float | None], lo: int, hi: int) -> float | None:
     """Mean of the non-null values for years ``lo`` to ``hi`` inclusive."""
     v = [y for yr, y in zip(years, values, strict=True) if lo <= yr <= hi and y is not None]
     return sum(v) / len(v) if v else None
 
 
-def verdict(mean_days: float, interval: tuple[float, float] | None) -> str:
-    """Apply DECISION_RULE: 'rise', 'fall', 'no clear change' or 'too rare'."""
-    if interval is None or mean_days < RARE_MEAN_DAYS:
-        return "too rare"
+def verdict(share: float, interval: tuple[float, float] | None) -> str:
+    """Apply DECISION_RULE: 'rise', 'fall', 'no clear change' or 'too sparse'.
+
+    ``share`` is the share of years with at least one hot day (``nonzero_share``).
+    """
+    if interval is None or share < MIN_NONZERO_SHARE or interval == (0.0, 0.0):
+        return "too sparse"
     lo, hi = interval
     if lo > 0:
         return "rise"
@@ -354,16 +433,22 @@ def analyse(
     valid = [c for c in counts if c is not None]
     mean_all = sum(valid) / len(valid) if valid else 0.0
     s, p = mann_kendall(counts)
+    share = nonzero_share(counts)
+    sen = sen_interval(xs, counts)
     return {
         "counts": counts,
         "fit": fit,
         "interval": interval,
+        "sen": sen,
+        "share": share,
+        "autocorr": lag1_autocorr(YEARS, counts, fit),
         "mk_s": s,
         "mk_p": p,
         "mean_all": mean_all,
         "early": period_mean(YEARS, counts, *EARLY),
         "late": period_mean(YEARS, counts, *LATE),
-        "verdict": verdict(mean_all, interval),
+        "verdict": verdict(share, interval),
+        "sen_verdict": verdict(share, sen),
     }
 
 
@@ -425,6 +510,8 @@ def compute_facts(
     data: dict[str, tuple[list[str], list[float | None]]],
     res: dict[str, dict[int, dict]],
     sources: list[dict],
+    cells: dict[str, tuple[float, float, float]],
+    resamples: int = BOOTSTRAP_RESAMPLES,
 ) -> dict[str, dict]:
     label = {c: CITIES[c][0] for c in CITIES}
     f: dict[str, dict] = {}
@@ -439,6 +526,41 @@ def compute_facts(
     )
     f["late_span"] = fact(f"{LATE[0]}-{LATE[1]}", f"{LATE[0]}{EN_DASH}{LATE[1]}", "late period")
     f["n_cities"] = fact(len(CITIES), fmt_num(len(CITIES)), "cities in the data")
+    f["first_year"] = fact(FIRST_YEAR, str(FIRST_YEAR), "first year of the data")
+    f["last_year"] = fact(LAST_YEAR, str(LAST_YEAR), "last year of the data")
+    f["n_years"] = fact(len(YEARS), fmt_num(len(YEARS)), "years in the data")
+    f["start_date"] = fact(START_DATE, START_DATE, "first day requested")
+    f["end_date"] = fact(END_DATE, END_DATE, "last day requested")
+    f["max_missing"] = fact(
+        MAX_MISSING_DAYS,
+        fmt_num(MAX_MISSING_DAYS),
+        "missing days a year allowed before it is blank",
+    )
+    f["resamples"] = fact(resamples, fmt_num(resamples), "bootstrap resamples per series")
+    f["block_years"] = fact(BLOCK_YEARS, fmt_num(BLOCK_YEARS), "bootstrap block length, years")
+    f["min_nonzero_share"] = fact(
+        MIN_NONZERO_SHARE,
+        fmt_pct(MIN_NONZERO_SHARE, 0),
+        "share of years that need a hot day for a series to be tested",
+    )
+    z = NormalDist().inv_cdf(0.5 + CONFIDENCE / 2)
+    f["sen_z"] = fact(round(z, 2), f"{z:.2f}", "normal quantile used for the rank-based interval")
+    f["n_seasons"] = fact(len(SEASONS), fmt_num(len(SEASONS)), "seasons used")
+    f["n_near_tie"] = fact(
+        len(SEASONS) - 1, fmt_num(len(SEASONS) - 1), "seasons other than the pre-monsoon"
+    )
+    for c in CITIES:
+        _, lat, lon = CITIES[c]
+        clat, clon, elev = cells[c]
+        f[f"{c}_point"] = fact(
+            [lat, lon], f"{lat:.4f}, {lon:.4f}", f"{label[c]}: requested point, latitude, longitude"
+        )
+        f[f"{c}_cell"] = fact(
+            [round(clat, 1), round(clon, 1)],
+            f"{clat:.1f}, {clon:.1f}",
+            f"{label[c]}: centre of the grid cell the service used",
+        )
+        f[f"{c}_elev"] = fact(elev, f"{elev:.0f} m", f"{label[c]}: elevation of that cell")
     gaps_total = sum(missing_days(*data[c]) for c in CITIES)
     f["missing_total"] = fact(gaps_total, fmt_num(gaps_total), "days missing, all cities together")
     f["retrieved"] = fact(
@@ -466,13 +588,16 @@ def compute_facts(
                     "n/a" if m is None else fmt_num(m, 1),
                     f"{what}, mean {span[0]}-{span[1]}",
                 )
-            rare = r["verdict"] == "too rare"
-            if rare:
-                slope = ci = p = None
-                s_disp = ci_disp = p_disp = "n/a"
-                v_disp = "too rare to test"
+            sparse = r["verdict"] == "too sparse"
+            if sparse:
+                slope = ci = p = sen = None
+                s_disp = ci_disp = p_disp = sen_disp = "n/a"
+                v_disp = sv_disp = "too sparse to test"
             else:
                 tested.append((c, t))
+                sen = [round(r["sen"][0] * 10, 3), round(r["sen"][1] * 10, 3)]
+                sen_disp = fmt_interval(*(x * 10 for x in r["sen"]))
+                sv_disp = r["sen_verdict"]
                 slope = r["fit"][0] * 10
                 lo, hi = r["interval"][0] * 10, r["interval"][1] * 10
                 s_disp, ci_disp, p_disp = fmt_signed(slope), fmt_interval(lo, hi), fmt_p(r["mk_p"])
@@ -485,6 +610,12 @@ def compute_facts(
             )
             f[f"{k}_p"] = fact(p, p_disp, f"{what}, Mann-Kendall two-sided p-value")
             f[f"{k}_verdict"] = fact(r["verdict"], v_disp, f"{what}, call under the decision rule")
+            f[f"{k}_sen_ci"] = fact(
+                sen, sen_disp, f"{what}, {fmt_pct(CONFIDENCE, 0)} rank-based interval, per decade"
+            )
+            f[f"{k}_sen_verdict"] = fact(
+                r["sen_verdict"], sv_disp, f"{what}, call under the independent-years interval"
+            )
 
     # Step 1: Delhi at 40.
     d40 = res[LEAD][40]["counts"]
@@ -568,34 +699,81 @@ def compute_facts(
         round(max(gaps), 3), fmt_c(max(gaps)), "largest first-to-second gap outside the pre-monsoon"
     )
 
-    # Steps 6-7: the verdicts.
-    def names(verdict_name: str) -> list[str]:
+    # Steps 6-7: the verdicts, under the stated block interval and the independent-years one.
+    def names(verdict_name: str, key: str = "verdict") -> list[str]:
         return [
             f"{label[c]} ≥{t} °C"
             for t in THRESHOLDS
             for c in CITIES
-            if res[c][t]["verdict"] == verdict_name
+            if res[c][t][key] == verdict_name
         ]
 
-    rises, falls, nones, rares = (
+    rises, falls, nones, sparse = (
         names("rise"),
         names("fall"),
         names("no clear change"),
-        names("too rare"),
+        names("too sparse"),
     )
+    s_rises, s_falls, s_nones = (
+        names("rise", "sen_verdict"),
+        names("fall", "sen_verdict"),
+        names("no clear change", "sen_verdict"),
+    )
+    both = [n for n in falls if n in s_falls]
     f["n_series"] = fact(
         len(CITIES) * len(THRESHOLDS),
         fmt_num(len(CITIES) * len(THRESHOLDS)),
         "city x threshold series",
     )
     f["n_tested"] = fact(len(tested), fmt_num(len(tested)), "series with enough hot days to test")
-    f["n_rise"] = fact(len(rises), fmt_num(len(rises)), "series called a rise")
-    f["n_fall"] = fact(len(falls), fmt_num(len(falls)), "series called a fall")
-    f["n_none"] = fact(len(nones), fmt_num(len(nones)), "series called no clear change")
-    f["n_rare"] = fact(len(rares), fmt_num(len(rares)), "series too rare to test")
-    f["fall_series"] = fact(falls, join_names(falls), "series called a fall")
-    f["rise_series"] = fact(rises, join_names(rises), "series called a rise")
-    f["rare_series"] = fact(rares, join_names(rares), "series too rare to test")
+    f["n_rise"] = fact(len(rises), fmt_num(len(rises)), "series called a rise, block interval")
+    f["n_fall"] = fact(len(falls), fmt_num(len(falls)), "series called a fall, block interval")
+    f["n_none"] = fact(len(nones), fmt_num(len(nones)), "series called no clear change, block")
+    f["n_sparse"] = fact(len(sparse), fmt_num(len(sparse)), "series too sparse to test")
+    f["fall_series"] = fact(falls, join_names(falls), "series called a fall, block interval")
+    f["rise_series"] = fact(rises, join_names(rises), "series called a rise, block interval")
+    f["sparse_series"] = fact(sparse, join_names(sparse), "series too sparse to test")
+    f["sen_n_rise"] = fact(
+        len(s_rises), fmt_num(len(s_rises)), "series called a rise, Sen interval"
+    )
+    f["sen_n_fall"] = fact(
+        len(s_falls), fmt_num(len(s_falls)), "series called a fall, Sen interval"
+    )
+    f["sen_n_none"] = fact(len(s_nones), fmt_num(len(s_nones)), "no clear change, Sen interval")
+    f["sen_fall_series"] = fact(s_falls, join_names(s_falls), "series called a fall, Sen interval")
+    f["sen_rise_series"] = fact(s_rises, join_names(s_rises), "series called a rise, Sen interval")
+    f["n_fall_both"] = fact(len(both), fmt_num(len(both)), "series called a fall under both")
+    f["fall_both_series"] = fact(both, join_names(both), "series called a fall under both")
+
+    higher = [
+        f"{label[c]} ≥{t} °C"
+        for t in THRESHOLDS
+        for c in CITIES
+        if (c, t) in tested and res[c][t]["late"] > res[c][t]["early"]
+    ]
+    f["n_late_higher"] = fact(
+        len(higher), fmt_num(len(higher)), "tested series whose late-period mean is above early"
+    )
+    f["late_higher_series"] = fact(
+        higher, join_names(higher), "tested series whose late-period mean is above early"
+    )
+
+    # Why the block bootstrap: measured autocorrelation of the detrended counts.
+    acs = [res[c][t]["autocorr"] for c, t in tested]
+    f["ac_min"] = fact(round(min(acs), 3), fmt_signed(min(acs), 2), "lowest lag-1 autocorrelation")
+    f["ac_max"] = fact(round(max(acs), 3), fmt_signed(max(acs), 2), "highest lag-1 autocorrelation")
+
+    # Multiple testing: chance that at least one of n independent tests flags under no change.
+    alpha = 1 - CONFIDENCE
+    chance_any = 1 - (1 - alpha) ** len(tested)
+    f["chance_any"] = fact(
+        round(chance_any, 3),
+        fmt_pct(chance_any, 0),
+        "chance of at least one false flag in all tests",
+    )
+    f["chance_expected"] = fact(
+        round(alpha * len(tested), 3), fmt_num(alpha * len(tested), 1), "expected false flags"
+    )
 
     def at_zero_from_below(c: str, t: int) -> bool:
         lo, hi = res[c][t]["interval"]
@@ -621,6 +799,7 @@ def compute_facts(
 def build_doc(
     data: dict[str, tuple[list[str], list[float | None]]],
     sources: list[dict],
+    cells: dict[str, tuple[float, float, float]],
     *,
     resamples: int = BOOTSTRAP_RESAMPLES,
 ) -> dict:
@@ -632,7 +811,7 @@ def build_doc(
     for t in (40, 35):
         for c, (name, _, _) in CITIES.items():
             r = res[c][t]
-            if r["verdict"] != "too rare":
+            if r["verdict"] != "too sparse":
                 slope, icpt = r["fit"]
                 line = [round(icpt + slope * y, 2) for y in YEARS]
                 series[f"{c}_{t}_trend"] = _series(f"{name} ≥{t} °C trend", "days", line)
@@ -653,10 +832,28 @@ def build_doc(
         "x": "year",
         "sources": sources,
         "series": series,
-        "facts": compute_facts(data, res, sources),
+        "facts": compute_facts(data, res, sources, cells, resamples),
     }
 
 
+def check_raw_hashes(sources: list[dict]) -> None:
+    """Refuse a raw file that is missing, or differs from the SHA-256 recorded at fetch time."""
+    for c in CITIES:
+        matches = [s for s in sources if s["url"] == request_url(c)]
+        if len(matches) != 1:
+            raise common.ContractError(f"{c}: no single recorded source for its request URL")
+        path = raw_path(c)
+        if not path.exists():
+            raise common.ContractError(f"{path.name} is missing; fetch again")
+        if common.sha256_file(path) != matches[0]["sha256"]:
+            raise common.ContractError(
+                f"{path.name} differs from the recorded SHA-256; fetch again"
+            )
+
+
 def build(resamples: int = BOOTSTRAP_RESAMPLES) -> dict:
+    sources = common.load_sources(STORY_ID)
+    check_raw_hashes(sources)
     data = {c: read_daily(raw_path(c)) for c in CITIES}
-    return build_doc(data, common.load_sources(STORY_ID), resamples=resamples)
+    cells = {c: read_cell(raw_path(c)) for c in CITIES}
+    return build_doc(data, sources, cells, resamples=resamples)
