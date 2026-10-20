@@ -12,8 +12,11 @@ network and the disk.
 from __future__ import annotations
 
 import calendar
+import statistics
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import date
+from itertools import combinations
 from pathlib import Path
 
 import polars as pl
@@ -37,9 +40,17 @@ CITIES: dict[str, tuple[str, str, int, int]] = {
 }
 FOLDER_TO_KEY = {folder: key for key, (folder, *_rest) in CITIES.items()}
 
-# Cleaning and coverage rules (restated in the page footer).
+# Cleaning and coverage rules (restated in the page footer, each one bound to a fact).
 MIN_COVERAGE = 0.5  # a city-month needs at least this share of its hours, else null
+MIN_DAY_HOURS = (
+    18  # a city-day needs at least this many valid hours (of 24), else it is not counted
+)
+HOURS_PER_DAY = 24
+MONTHS_PER_YEAR = 12
 MAX_PLAUSIBLE = 1000.0  # ug/m3; a higher hourly reading is treated as implausible
+MISSING_SENTINEL = -999.0  # the provider's missing-data value (carried by rows flagged Missing)
+UTC_OFFSET_HOURS = 5.5  # India Standard Time, from AirNow's site list; the files are in local time
+RECENT_YEARS = 3  # width of the zoomed-in window in step three
 FIRST_MONTH = "2016-01"  # first month of the first full calendar year in every city's record
 ROUND = 1  # decimals kept for monthly means in the JSON
 
@@ -60,7 +71,18 @@ def raw_dir() -> Path:
     return common.RAW_DIR / STORY_ID
 
 
+def _recorded() -> dict[str, dict]:
+    """The sources recorded by an earlier fetch, by URL (empty before the first fetch)."""
+    try:
+        return {s["url"]: s for s in common.load_sources(STORY_ID)}
+    except common.ContractError:
+        return {}
+
+
 def fetch() -> list[common.Source]:
+    """Download what is missing and record every file. A file whose hash is unchanged keeps the
+    retrieval date it was first recorded with; a new or changed file is stamped today."""
+    recorded = _recorded()
     sources: list[common.Source] = []
     for _key, (folder, label, y0, y1) in CITIES.items():
         for year in range(y0, y1 + 1):
@@ -68,15 +90,17 @@ def fetch() -> list[common.Source]:
             dest = raw_dir() / url.rsplit("/", 1)[1]
             if not dest.exists():
                 common.download(url, dest)
-            sources.append(
-                common.make_source(
-                    name=f"{label} US mission PM2.5, hourly, {year}",
-                    url=url,
-                    licence=LICENCE,
-                    licence_url=LICENCE_URL,
-                    path=dest,
-                )
+            src = common.make_source(
+                name=f"{label} US mission PM2.5, hourly, {year}",
+                url=url,
+                licence=LICENCE,
+                licence_url=LICENCE_URL,
+                path=dest,
             )
+            before = recorded.get(url)
+            if before is not None and before["sha256"] == src.sha256:
+                src = replace(src, retrieved=before["retrieved"])
+            sources.append(src)
     return sources
 
 
@@ -101,13 +125,14 @@ def clean_hours(df: pl.DataFrame) -> pl.DataFrame:
     """Keep one reading per city-hour that is flagged Valid, non-negative and plausible.
 
     Drops: repeated hour stamps (clock-change artefacts in the archive; the first is kept), any
-    QC flag other than ``Valid`` (Missing carries the -999 sentinel, Invalid, Suspect), and values
-    that are null, negative or above ``MAX_PLAUSIBLE``.
+    QC flag other than ``Valid`` (Missing carries ``MISSING_SENTINEL``, Invalid, Suspect), and
+    values that are null, the sentinel, negative or above ``MAX_PLAUSIBLE``.
     """
     return (
         df.unique(subset=["city", "stamp"], keep="first", maintain_order=True)
         .filter(pl.col("qc") == "Valid")
-        .filter(pl.col("value").is_not_null() & (pl.col("value") >= 0))
+        .filter(pl.col("value").is_not_null() & (pl.col("value") != MISSING_SENTINEL))
+        .filter(pl.col("value") >= 0)
         .filter(pl.col("value") <= MAX_PLAUSIBLE)
     )
 
@@ -130,6 +155,26 @@ def monthly_table(clean: pl.DataFrame, min_coverage: float = MIN_COVERAGE) -> pl
     # Compare in integers so that exactly 50% of the hours still counts.
     ok = pl.col("hours") * 1_000_000 >= pl.col("hours_in_month") * round(min_coverage * 1_000_000)
     return agg.with_columns(pl.when(ok).then(pl.col("raw_mean")).otherwise(None).alias("mean"))
+
+
+def daily_table(clean: pl.DataFrame, min_hours: int = MIN_DAY_HOURS) -> pl.DataFrame:
+    """Per city-day: valid hours and mean. Days with under ``min_hours`` valid hours are dropped."""
+    return (
+        clean.with_columns(pl.col("stamp").str.slice(0, 10).alias("day"))
+        .group_by(["city", "day"])
+        .agg(pl.len().alias("hours"), pl.col("value").mean().alias("mean"))
+        .filter(pl.col("hours") >= min_hours)
+        .sort(["city", "day"])
+    )
+
+
+def day_counts(days: pl.DataFrame, cities: Sequence[str]) -> dict[str, tuple[int, int, int]]:
+    """city -> (counted days, days above the India 24-hour standard, days at or below the WHO's)."""
+    out: dict[str, tuple[int, int, int]] = {}
+    for city in cities:
+        m = days.filter(pl.col("city") == city)["mean"]
+        out[city] = (m.len(), int((m > NAAQS_24H).sum()), int((m <= WHO_24H).sum()))
+    return out
 
 
 def month_range(first: str, last: str) -> list[str]:
@@ -206,16 +251,83 @@ def annual_means(values: Sequence, grid: Sequence[str]) -> dict[int, float]:
     return out
 
 
+def theil_sen(points: Sequence[tuple[float, float]]) -> float:
+    """Median of the slopes between every pair of points (robust to a single odd point)."""
+    slopes = [
+        (y2 - y1) / (x2 - x1) for (x1, y1), (x2, y2) in combinations(sorted(points), 2) if x2 != x1
+    ]
+    return statistics.median(slopes)
+
+
+def most_unusual_month(
+    values: Sequence, grid: Sequence[str], min_others: int = 3
+) -> tuple[str, float, float] | None:
+    """(month, mean, ratio): the month whose mean is the largest multiple of the average of the
+    same calendar month in the other years. ``None`` if no month has ``min_others`` other years."""
+    best: tuple[str, float, float] | None = None
+    for i, ym in enumerate(grid):
+        if values[i] is None:
+            continue
+        others = [
+            w for j, w in enumerate(values) if j != i and w is not None and grid[j][5:7] == ym[5:7]
+        ]
+        if len(others) < min_others or _mean(others) <= 0:
+            continue
+        ratio = values[i] / _mean(others)
+        if best is None or ratio > best[2]:
+            best = (ym, values[i], ratio)
+    return best
+
+
+_WORDS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+]
+
+
+def _word(n: int) -> str:
+    return _WORDS[n] if 0 <= n < len(_WORDS) else fmt_num(n)
+
+
+def _join(items: Sequence) -> str:
+    parts = [str(x) for x in items]
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def _change(ratio: float) -> str:
+    """'22% lower' / '5% higher': the word is chosen from the sign, so it cannot contradict it."""
+    pct = fmt_pct(abs(ratio), 0)
+    return f"{pct} lower" if ratio < 0 else f"{pct} higher" if ratio > 0 else f"{pct} different"
+
+
 def compute_facts(
-    series: dict[str, list], grid: Sequence[str], *, retrieved: str, rows_kept: int, rows_seen: int
+    series: dict[str, list],
+    grid: Sequence[str],
+    *,
+    days: dict[str, tuple[int, int, int]],
+    retrieved: str,
+    rows_kept: int,
+    rows_seen: int,
 ) -> dict[str, dict]:
     delhi = series["delhi"]
+    keys = list(series)
     f: dict[str, dict] = {}
 
     def put(key: str, value, display: str, what: str) -> None:
         f[key] = fact(value, display, what)
 
-    # Guidelines and the span of the story.
+    # Guidelines, the span of the story and the method constants.
     put("who_annual", WHO_ANNUAL, _ug(WHO_ANNUAL), "WHO 2021 annual PM2.5 guideline level")
     put("who_24h", WHO_24H, _ug(WHO_24H), "WHO 2021 24-hour PM2.5 guideline level")
     put("naaqs_annual", NAAQS_ANNUAL, _ug(NAAQS_ANNUAL), "India NAAQS annual PM2.5 standard (CPCB)")
@@ -224,6 +336,25 @@ def compute_facts(
     put("data_end", grid[-1], _month_label(grid[-1]), "last full month in Delhi's record")
     put("months_total", len(grid), fmt_num(len(grid)), "months on the x grid")
     put("retrieved", retrieved, _long_date(retrieved), "date the source files were retrieved")
+    put("cities_n", len(keys), _word(len(keys)), "monitors (one per city) in the story")
+    put("other_cities_n", len(keys) - 1, _word(len(keys) - 1), "monitors other than Delhi's")
+    put("months_per_year", MONTHS_PER_YEAR, _word(MONTHS_PER_YEAR), "months in a calendar year")
+    put(
+        "hours_per_day", HOURS_PER_DAY, str(HOURS_PER_DAY), "hours in a day (the standards' period)"
+    )
+    put(
+        "month_min_share", MIN_COVERAGE, fmt_pct(MIN_COVERAGE, 0), "share of a month's hours needed"
+    )
+    put("day_min_hours", MIN_DAY_HOURS, str(MIN_DAY_HOURS), "valid hours a day needs to be counted")
+    put("max_plausible", MAX_PLAUSIBLE, _ug(MAX_PLAUSIBLE), "highest hourly reading kept")
+    put("missing_sentinel", MISSING_SENTINEL, f"{MISSING_SENTINEL:.0f}", "provider's missing value")
+    put(
+        "utc_offset",
+        UTC_OFFSET_HOURS,
+        f"{UTC_OFFSET_HOURS:g}",
+        "hours India Standard Time is ahead of UTC (AirNow site list)",
+    )
+    put("recent_years", RECENT_YEARS, _word(RECENT_YEARS), "years in the zoomed-in window")
 
     # Delhi's year.
     peak_i = max(range(len(grid)), key=lambda i: -1 if delhi[i] is None else delhi[i])
@@ -258,39 +389,37 @@ def compute_facts(
         "Delhi winter average divided by monsoon average",
     )
 
-    # Delhi against the guidelines (monthly means; the guidelines are annual or 24-hour).
-    have = [v for v in delhi if v is not None]
-    over_24 = sum(v > NAAQS_24H for v in have)
-    over_annual = sum(v > NAAQS_ANNUAL for v in have)
-    under_who_24 = sum(v <= WHO_24H for v in have)
-    put("delhi_months", len(have), fmt_num(len(have)), "months with a Delhi mean")
-    put(
-        "delhi_months_over_naaqs24",
-        over_24,
-        fmt_num(over_24),
-        "Delhi months whose mean is above the India 24-hour standard",
-    )
-    put(
-        "delhi_months_over_naaqs24_share",
-        round(over_24 / len(have), 3),
-        fmt_pct(over_24 / len(have), 0),
-        "share of Delhi months whose mean is above the India 24-hour standard",
-    )
-    put(
-        "delhi_months_over_naaqs_annual",
-        over_annual,
-        fmt_num(over_annual),
-        "Delhi months whose mean is above the India annual standard",
-    )
-    put(
-        "delhi_months_under_who24",
-        under_who_24,
-        fmt_num(under_who_24),
-        "Delhi months whose mean is at or below the WHO 24-hour guideline",
-    )
+    # Day by day: the guidelines are 24-hour values, so they are compared with daily means.
+    for k in keys:
+        n, over, under = days[k]
+        label = CITIES[k][1]
+        put(f"days_valid_{k}", n, fmt_num(n), f"{label}: days with {MIN_DAY_HOURS}+ valid hours")
+        put(
+            f"days_over_naaqs_{k}",
+            over,
+            fmt_num(over),
+            f"{label}: counted days whose mean is above the India 24-hour standard",
+        )
+        put(
+            f"days_over_naaqs_share_{k}",
+            round(over / n, 3),
+            fmt_pct(over / n, 0),
+            f"{label}: share of counted days above the India 24-hour standard",
+        )
+        put(
+            f"days_under_who_{k}",
+            under,
+            fmt_num(under),
+            f"{label}: counted days whose mean is at or below the WHO 24-hour guideline",
+        )
+        put(
+            f"days_under_who_share_{k}",
+            round(under / n, 3),
+            fmt_pct(under / n, 1),
+            f"{label}: share of counted days at or below the WHO 24-hour guideline",
+        )
 
-    # Delhi against the other metros, over the months where all five have a mean.
-    keys = list(series)
+    # Delhi against the other metros, over the months where every monitor has a mean.
     common_months = {ym for i, ym in enumerate(grid) if all(series[k][i] is not None for k in keys)}
     put(
         "common_months",
@@ -298,22 +427,23 @@ def compute_facts(
         fmt_num(len(common_months)),
         "months in which all five monitors have a mean",
     )
+    put(
+        "common_last_month",
+        max(common_months),
+        _month_label(max(common_months)),
+        "last month in which every monitor has a mean",
+    )
     top = dict.fromkeys(keys, 0)
     for i, ym in enumerate(grid):
         if ym in common_months:
             top[max(keys, key=lambda k: series[k][i])] += 1
-    put(
-        "delhi_top_months",
-        top["delhi"],
-        fmt_num(top["delhi"]),
-        "common months in which Delhi has the highest mean of the five",
-    )
-    put(
-        "kolkata_top_months",
-        top["kolkata"],
-        fmt_num(top["kolkata"]),
-        "common months in which Kolkata has the highest mean of the five",
-    )
+    for k in keys:
+        put(
+            f"{k}_top_months",
+            top[k],
+            fmt_num(top[k]),
+            f"common months in which {CITIES[k][1]} has the highest mean of the five",
+        )
     jf = sum(
         1
         for i, ym in enumerate(grid)
@@ -368,18 +498,14 @@ def compute_facts(
     put("winter_high", round(w[high], 1), _ug(w[high]), "Delhi mean, highest winter")
     put("winter_high_year", high, str(high), "year of the November of the highest winter")
 
-    # Calendar years with all twelve monthly means.
+    # Calendar years with all twelve monthly means (years with a gap are left out).
     a = annual_means(delhi, grid)
     ay = sorted(a)
+    a_high = max(ay, key=lambda y: a[y])
     a_low = min(ay, key=lambda y: a[y])
+    missing = [y for y in range(ay[0], ay[-1] + 1) if y not in a]
     put("delhi_annual_n", len(ay), fmt_num(len(ay)), "Delhi calendar years with all twelve means")
     put("delhi_annual_first_year", ay[0], str(ay[0]), "first such year")
-    put(
-        "delhi_annual_first",
-        round(a[ay[0]], 1),
-        _ug(a[ay[0]]),
-        "Delhi mean of monthly means, first such year",
-    )
     put("delhi_annual_last_year", ay[-1], str(ay[-1]), "last such year")
     put(
         "delhi_annual_last",
@@ -387,12 +513,12 @@ def compute_facts(
         _ug(a[ay[-1]]),
         "Delhi mean of monthly means, last such year",
     )
-    drop = 1 - a[ay[-1]] / a[ay[0]]
+    put("delhi_annual_high_year", a_high, str(a_high), "such year with the highest mean")
     put(
-        "delhi_annual_drop",
-        round(drop, 3),
-        fmt_pct(abs(drop), 0),
-        "fall (or rise, see sign) from first to last such year",
+        "delhi_annual_high",
+        round(a[a_high], 1),
+        _ug(a[a_high]),
+        "Delhi mean of monthly means, highest such year",
     )
     put("delhi_annual_low_year", a_low, str(a_low), "such year with the lowest mean")
     put(
@@ -402,13 +528,57 @@ def compute_facts(
         "Delhi mean of monthly means, lowest such year",
     )
     put(
+        "delhi_annual_missing",
+        missing,
+        _join(missing) if missing else "none",
+        "years between the first and last such year that lack a month",
+    )
+    put(
+        "delhi_annual_missing_n",
+        len(missing),
+        _word(len(missing)),
+        "number of years between the first and last such year that lack a month",
+    )
+    put(
+        "delhi_annual_vs_high",
+        round(a[ay[-1]] / a[a_high] - 1, 3),
+        _change(a[ay[-1]] / a[a_high] - 1),
+        "last such year's mean against the highest such year's (negative = lower)",
+    )
+    after = [y for y in ay if y > a_high]
+    if after:
+        lo, hi = min(a[y] for y in after), max(a[y] for y in after)
+        put("delhi_annual_band_from", after[0], str(after[0]), "first such year after the highest")
+        put(
+            "delhi_annual_band_min",
+            round(lo, 1),
+            _ug(lo),
+            "lowest yearly mean after the highest year",
+        )
+        put(
+            "delhi_annual_band_max",
+            round(hi, 1),
+            _ug(hi),
+            "highest yearly mean after the highest year",
+        )
+    if len(ay) > 1:
+        slope = theil_sen([(y, a[y]) for y in ay])
+        verb = "falls" if slope < 0 else "rises" if slope > 0 else "stays flat"
+        size = f" by {fmt_num(abs(slope), 1)} {UNIT} a year" if slope else ""
+        put(
+            "delhi_annual_slope",
+            round(slope, 2),
+            f"{verb}{size}",
+            "Theil-Sen slope through the yearly means, per year (negative = falling)",
+        )
+    put(
         "delhi_annual_x_who",
         round(a[ay[-1]] / WHO_ANNUAL, 2),
         fmt_mult(a[ay[-1]] / WHO_ANNUAL),
         "last such year's mean divided by the WHO annual guideline",
     )
 
-    # Coverage and gaps.
+    # Coverage, gaps and the odd month.
     for k in keys:
         n = sum(v is not None for v in series[k])
         put(
@@ -423,20 +593,25 @@ def compute_facts(
             fmt_pct(n / len(grid), 0),
             f"{CITIES[k][1]}: share of months with a mean",
         )
-    last_mk = max(
-        (
-            i
-            for i, ym in enumerate(grid)
-            if series["mumbai"][i] is not None or series["kolkata"][i] is not None
-        ),
-        default=0,
-    )
-    put(
-        "mk_last_month",
-        grid[last_mk],
-        _month_label(grid[last_mk]),
-        "last month in which Mumbai or Kolkata has a mean",
-    )
+        last = max((i for i, v in enumerate(series[k]) if v is not None), default=0)
+        put(
+            f"{k}_last_month",
+            grid[last],
+            _month_label(grid[last]),
+            f"last month in which {CITIES[k][1]} has a mean",
+        )
+    odd = [(k, *u) for k in keys if (u := most_unusual_month(series[k], grid)) is not None]
+    if odd:
+        k, ym, value, ratio = max(odd, key=lambda o: o[3])
+        put("odd_city", k, CITIES[k][1], "city of the month furthest from its calendar-month norm")
+        put("odd_month", ym, _month_label(ym), "that month")
+        put("odd_value", round(value, 1), _ug(value), "that month's mean")
+        put(
+            "odd_ratio",
+            round(ratio, 2),
+            fmt_mult(ratio),
+            "that mean over the mean of the same calendar month in the city's other years",
+        )
     put(
         "rows_kept_share",
         round(rows_kept / rows_seen, 3),
@@ -480,9 +655,11 @@ def build_doc(rows: pl.DataFrame, clean: pl.DataFrame, sources: list[dict]) -> d
     in_grid = pl.col("ym").is_in(grid)
     rows_seen = rows.unique(subset=["city", "stamp"], keep="first").filter(in_grid).height
     rows_kept = clean.filter(in_grid).height
+    days = day_counts(daily_table(clean.filter(in_grid)), keys)
     facts = compute_facts(
         series,
         grid,
+        days=days,
         retrieved=max(s["retrieved"] for s in sources),
         rows_kept=rows_kept,
         rows_seen=rows_seen,
