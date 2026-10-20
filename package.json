@@ -6,7 +6,8 @@
     "test": "node --test \"test-js/*.test.js\"",
     "validate": "html-validate \"public/*.html\"",
     "lhci": "node scripts/run-lhci.cjs",
-    "cls": "node scripts/measure-cls.mjs"
+    "cls": "node scripts/measure-cls.mjs",
+    "acceptance": "node scripts/acceptance.mjs"
   },
   "devDependencies": {
     "@lhci/cli": "0.15.1",

@@ -48,3 +48,5 @@ jobs:
       - run: npm run lhci
       - name: Layout shift across every scroll step
         run: npm run cls
+      - name: Keyboard, reduced-motion and 375 px checks
+        run: npm run acceptance
