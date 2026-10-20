@@ -213,7 +213,10 @@
           (not independently pre-registered): a change is called a rise (or a fall) only if the <span data-fact="heat.confidence">95%</span> interval of the slope lies entirely above (or below) zero. If it includes zero the call
           is no clear change. A series with a hot day in fewer than <span data-fact="heat.min_nonzero_share">50%</span> of its years is too sparse to
           test (<span data-fact="heat.n_sparse">4</span> series: <span data-fact="heat.sparse_series">Mumbai ≥40 °C, Kolkata ≥40 °C, Chennai ≥40 °C and Bengaluru ≥40 °C</span>); their interval would
-          be a flat zero. The Mann&ndash;Kendall p-value is reported but does not decide the call.
+          be a flat zero. That sparse-series rule was added after the first results, when an
+          independent review pointed out that a near-zero series cannot clear the bar either way; it
+          changed no rise or fall call, because every series it removed had been called no clear
+          change. The Mann&ndash;Kendall p-value is reported but does not decide the call.
         </li>
         <li>
           <span data-fact="heat.n_tested">12</span> series were tested, so at the <span data-fact="heat.confidence">95%</span> level the expected number of false flags is
