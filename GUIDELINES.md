@@ -23,7 +23,7 @@ JavaScript (no chart library, no framework, no build step):
 |---|---|---|
 | `grid` | India's power grid: how fast solar grew, and whether coal actually fell | Ember monthly electricity data (CC BY 4.0) |
 | `heat` | India's heat: are the metros getting more very hot days? | Open-Meteo historical weather API, ERA5-Land reanalysis 1980–2025 (CC BY 4.0) |
-| `air` | India's air: the seasonal PM2.5 cycle, Delhi against other metros | OpenAQ / CPCB station data (licence checked before use) |
+| `air` | India's air: the seasonal PM2.5 cycle, Delhi against other metros | US State Department AirNow monitors, hourly PM2.5 2016–2026 (US federal work, public domain) |
 
 ## Stack
 
@@ -144,6 +144,8 @@ npm ci
 npm test                         # chart engine unit tests (node --test)
 npm run validate                 # html-validate
 npm run lhci                     # Lighthouse CI
+npm run cls                      # layout shift across every scroll step
+npm run acceptance               # keyboard, reduced motion, 375 px
 ```
 
 Serve locally with `uv run python -m http.server -d public 8000` (ES modules need http, not file://).

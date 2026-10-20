@@ -13,7 +13,7 @@ number and its cause.
 | Prose numbers | 100% bound to generated facts | `uv run storydata check` (also a pytest) | every prose number matches the data | ✅ |
 | Narrow screens | no horizontal scroll at 375 px; chart and active step both visible | `npm run acceptance` (also keyboard steps and reduced motion); a run with reduced motion switched off fails it, so the check discriminates | passes on all three stories | ✅ |
 
-Measured on commit `ddc784a` plus the chapter navigation change, Windows 11, Node 24, Chrome for
+Measured on commit `2102e17`, Windows 11, Node 24, Chrome for
 Testing from puppeteer 25.9.0. The registration said "desktop preset" for Lighthouse; the run
 used Lighthouse's default mobile preset, which is the stricter of the two. The wording was
 corrected, not the limit.
