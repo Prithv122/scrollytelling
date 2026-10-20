@@ -35,10 +35,16 @@ JavaScript (no chart library, no framework, no build step):
 
 ## Non-negotiables
 
-1. **No number in the prose is typed by hand.** Every number in a story's text sits in an element
-   with `data-fact="<story>.<key>"`, and its text must equal `facts.<key>.display` in that story's
-   JSON. `uv run storydata check` (also a pytest) fails on any mismatch, on any unknown key, and on
-   any digit in step text outside a `data-fact` element (four-digit years excepted).
+1. **No number in the text is typed by hand.** Every number a reader sees in a page's body (header,
+   steps, `<noscript>`, footer) sits in an element with `data-fact="<story>.<key>"`, and its text
+   must equal `facts.<key>.display` in that story's JSON. Years the data decides are facts too, and
+   so are method constants that live in code (thresholds, block sizes, resample counts). The only
+   unbound numbers allowed are citations and identifiers inside `data-ref` or `<code>` (a licence
+   name, a statute, a DOI, a URL, a query parameter) and the fixed terms PM2.5 and µg/m³. Number
+   words ("five", "twice") count as numbers. `aria-label`, `title` and `alt` follow the same rule;
+   `<title>` and the meta description may hold years only. `uv run storydata check` (also a
+   pytest) enforces all of it. Direction words ("rose", "fell", "highest") are guarded by claims
+   tests per story that read the committed JSON.
 2. **No chart library.** Scales, ticks, paths, stacking, transitions and the data table are ours.
 3. **Accessible without the visuals.** Each chart has an `aria-label` that changes per step and a
    `<details>` data table generated from the same state. `prefers-reduced-motion` disables tweens.
@@ -116,7 +122,7 @@ chart.destroy();
 <body data-story="grid">
   <header class="story-head">…title, dek, byline…</header>
   <main class="scrolly">
-    <figure class="scrolly__graphic" id="chart" aria-live="polite"></figure>
+    <figure class="scrolly__graphic" id="chart"></figure>  <!-- the engine adds its own hidden live region -->
     <div class="scrolly__steps">
       <section class="step" tabindex="0"><div class="step__card"><h2>…</h2>
         <p>… <span data-fact="grid.solar_share_last">11.0%</span> …</p></div></section>
