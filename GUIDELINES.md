@@ -118,7 +118,8 @@ chart.destroy();
   <main class="scrolly">
     <figure class="scrolly__graphic" id="chart" aria-live="polite"></figure>
     <div class="scrolly__steps">
-      <section class="step"><p>… <span data-fact="grid.solar_share_2025">9.1%</span> …</p></section>
+      <section class="step" tabindex="0"><div class="step__card"><h2>…</h2>
+        <p>… <span data-fact="grid.solar_share_last">11.0%</span> …</p></div></section>
       …one .step per chart state…
     </div>
   </main>

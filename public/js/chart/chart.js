@@ -135,15 +135,17 @@ export function createChart(container, opts = {}) {
       if (t.r.text.textContent !== t.text) t.r.text.textContent = t.text;
     });
 
+    // Rule lines sit under the series; their labels go in the top layer with the notes.
     const rules = [];
+    const notes = [];
     for (const rule of view.rules) {
       const y = ys(rule.y);
       if (!num(y) || y < box.t - 1 || y > box.b + 1) continue;
-      rules.push(hline(y, "rule"), S("text", { x: box.l + 6, y: y < box.t + 16 ? y + 14 : y - 5 }, "halo", rule.text || ""));
+      rules.push(hline(y, "rule"));
+      notes.push(S("text", { x: box.l + 6, y: y < box.t + 16 ? y + 14 : y - 5 }, "halo", rule.text || ""));
     }
     gRules.replaceChildren(...rules);
 
-    const notes = [];
     for (const a of view.notes) {
       const x = xs(parseX(a.x));
       const y = ys(a.y);

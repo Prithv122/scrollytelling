@@ -140,19 +140,19 @@ a {
   font-size: clamp(1.9rem, 5vw, 2.8rem);
 }
 
-.story-head .dek {
+.story-head__dek {
   margin: 0 0 0.75rem;
   font-size: 1.2rem;
   color: var(--muted);
 }
 
-.story-head .byline,
+.story-head__byline,
 .story-foot {
   font-size: 0.9rem;
   color: var(--muted);
 }
 
-.story-head .byline {
+.story-head__byline {
   margin: 0;
 }
 
@@ -221,40 +221,30 @@ a {
   outline: none;
 }
 
-/* A step's children (heading, paragraphs) read as one card: only the outer corners round. */
-.step > * {
+.step__card {
   max-width: 34rem;
-  margin: 0;
-  padding: 0.75rem 1.1rem 0;
+  padding: 1rem 1.1rem;
   background: var(--card);
   border: 1px solid var(--rule);
-  border-width: 0 1px;
   border-left: 4px solid var(--rule);
+  border-radius: 0.5rem;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-.step > :first-child {
-  border-top-width: 1px;
-  border-radius: 0.5rem 0.5rem 0 0;
-  padding-top: 1rem;
+.step__card > :first-child {
+  margin-top: 0;
 }
 
-.step > :last-child {
-  border-bottom-width: 1px;
-  border-radius: 0 0 0.5rem 0.5rem;
-  padding-bottom: 1rem;
+.step__card > :last-child {
+  margin-bottom: 0;
 }
 
-.step > :only-child {
-  border-radius: 0.5rem;
-}
-
-.step.is-active > * {
+.step.is-active .step__card {
   border-left-color: var(--accent);
   box-shadow: 0 2px 14px var(--shadow);
 }
 
-.step:focus-visible > :first-child {
+.step:focus-visible .step__card {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
@@ -303,7 +293,7 @@ a {
     min-height: 50vh;
   }
 
-  .step > * {
+  .step__card {
     max-width: none;
   }
 }
@@ -348,11 +338,13 @@ a {
   stroke-dasharray: 6 4;
 }
 
-.chart .halo {
+.chart .halo,
+.series__label {
   fill: var(--ink);
   font-size: 12px;
   stroke: var(--bg);
-  stroke-width: 3px;
+  stroke-width: 5px;
+  stroke-linejoin: round;
   paint-order: stroke;
   stroke-linejoin: round;
 }
@@ -388,15 +380,16 @@ a {
 .series--fossil { color: var(--c-fossil); }
 .series--demand { color: var(--c-demand); }
 
-/* Heat series are <city>_35 and <city>_40: same city colour; the 35 line is dashed. */
-.series--delhi, .series--delhi_35, .series--delhi_40 { color: var(--c-delhi); }
-.series--mumbai, .series--mumbai_35, .series--mumbai_40 { color: var(--c-mumbai); }
-.series--kolkata, .series--kolkata_35, .series--kolkata_40 { color: var(--c-kolkata); }
-.series--chennai, .series--chennai_35, .series--chennai_40 { color: var(--c-chennai); }
-.series--hyderabad, .series--hyderabad_35, .series--hyderabad_40 { color: var(--c-hyderabad); }
-.series--bengaluru, .series--bengaluru_35, .series--bengaluru_40 { color: var(--c-bengaluru); }
-.series--ahmedabad, .series--ahmedabad_35, .series--ahmedabad_40 { color: var(--c-ahmedabad); }
-.series--nagpur, .series--nagpur_35, .series--nagpur_40 { color: var(--c-nagpur); }
+/* A series whose key starts with a city name (delhi_40, delhi_35_trend, delhi_tmax_pre)
+   takes that city's colour; line style tells the variants apart. */
+.series[class*="series--delhi"] { color: var(--c-delhi); }
+.series[class*="series--mumbai"] { color: var(--c-mumbai); }
+.series[class*="series--kolkata"] { color: var(--c-kolkata); }
+.series[class*="series--chennai"] { color: var(--c-chennai); }
+.series[class*="series--hyderabad"] { color: var(--c-hyderabad); }
+.series[class*="series--bengaluru"] { color: var(--c-bengaluru); }
+.series[class*="series--ahmedabad"] { color: var(--c-ahmedabad); }
+.series[class*="series--nagpur"] { color: var(--c-nagpur); }
 
 .series__line {
   fill: none;
@@ -406,8 +399,14 @@ a {
   stroke-linecap: round;
 }
 
-.series[class$="_35"] .series__line {
+.series[class*="_35"] .series__line {
   stroke-dasharray: 6 5;
+}
+
+.series[class*="_trend"] .series__line {
+  stroke-width: 3.2;
+  stroke-dasharray: none;
+  opacity: 0.7;
 }
 
 .series__area {
@@ -424,11 +423,6 @@ a {
 
 .series__dot {
   fill: currentColor;
-}
-
-.series__label {
-  fill: var(--ink);
-  font-size: 12px;
 }
 
 .series__body {
