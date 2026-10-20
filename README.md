@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Prithv122/scrollytelling/actions/workflows/ci.yml/badge.svg)](https://github.com/Prithv122/scrollytelling/actions/workflows/ci.yml)
 
-**Live demo:** not deployed yet — runs locally (a GitHub Pages workflow is included in `.github/workflows/deploy.yml`; it publishes only after the CI workflow has passed on `main`)
+**Live demo:** https://prithv122.github.io/scrollytelling/ (GitHub Pages, published by `.github/workflows/deploy.yml` only after the CI workflow has passed on `main`)
 **Stack:** HTML, CSS and vanilla ES modules for the site (no chart library, no framework, no build step); Python 3.13 + `uv` (`httpx`, `polars`) for the data pipeline; `pytest`, `ruff`, `node --test`, `html-validate`, Lighthouse CI and headless Chrome (`puppeteer`) for checks
 
 ---

@@ -158,9 +158,9 @@ Serve locally with `uv run python -m http.server -d public 8000` (ES modules nee
 
 ## Acceptance criteria
 
-- [ ] Three stories, each with ≥ 6 steps, real data, sources and licences in the footer
-- [ ] Every prose number bound to a fact; `storydata check` green
-- [ ] Chart engine unit-tested; zero runtime dependencies
-- [ ] Lighthouse ≥ 95 on all categories for all four pages; html-validate clean
-- [ ] Budgets met; works at 375 px width; reduced-motion respected
-- [ ] Runs from a clean clone using only the documented steps
+- [x] Three stories, each with ≥ 6 steps, real data, sources and licences in the footer
+- [x] Every prose number bound to a fact; `storydata check` green
+- [x] Chart engine unit-tested; zero runtime dependencies
+- [x] Lighthouse ≥ 95 on all categories for all four pages; html-validate clean
+- [x] Budgets met; works at 375 px width; reduced-motion respected
+- [x] Runs from a clean clone using only the documented steps
