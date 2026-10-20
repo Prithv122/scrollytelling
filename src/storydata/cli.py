@@ -55,11 +55,14 @@ def main(argv: list[str] | None = None) -> int:
         ("build", cmd_build, "reduce raw sources to public/data/<id>.json"),
     ):
         p = sub.add_parser(name, help=helptext)
-        p.add_argument("stories", nargs="*", default=list(STORIES), choices=STORIES)
+        # No default here: argparse checks a list default against choices and rejects it.
+        p.add_argument("stories", nargs="*", choices=STORIES, help="default: all stories")
         p.set_defaults(func=fn)
     p = sub.add_parser("check", help="every prose number equals a fact in the data")
     p.set_defaults(func=cmd_check)
     args = parser.parse_args(argv)
+    if getattr(args, "stories", None) == []:
+        args.stories = list(STORIES)
     return args.func(args)
 
 
