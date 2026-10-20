@@ -27,6 +27,8 @@ jobs:
 
   web:
     runs-on: ubuntu-latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"  # this job never starts a browser
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
