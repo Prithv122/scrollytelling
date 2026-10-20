@@ -1,0 +1,14 @@
+{
+  "latitude": 28.6,
+  "longitude": 77.2,
+  "generationtime_ms": 0.4,
+  "utc_offset_seconds": 19800,
+  "timezone": "Asia/Kolkata",
+  "timezone_abbreviation": "GMT+5:30",
+  "elevation": 214.0,
+  "daily_units": {"time": "iso8601", "temperature_2m_max": "°C"},
+  "daily": {
+    "time": ["1980-12-30", "1980-12-31", "1981-01-01", "1981-01-02", "1981-01-03", "1981-01-04"],
+    "temperature_2m_max": [34.9, 35.0, 40.0, null, 41.2, 39.9]
+  }
+}

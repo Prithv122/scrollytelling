@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Delhi",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.6139&longitude=77.2090&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "b8d8217c0f197c49076514f67295642aecd3b19f408577975ba027d8e783239e",
+    "bytes": 302726
+  },
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Mumbai",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.0760&longitude=72.8777&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "efc6eaa2ec9d3df315ef43d486680f04a4e6c28179437b8c994fc102ed6e4320",
+    "bytes": 302723
+  },
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Kolkata",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.5726&longitude=88.3639&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "10d25058f6b21c80b8ce8f84ac79a100cbe18f8b047c261da21baff6e2ed461f",
+    "bytes": 302726
+  },
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Chennai",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.0827&longitude=80.2707&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "1df320958d96bc11218cbf86ceb76b35d4deb78080548aed41e72d5c9df926fc",
+    "bytes": 302724
+  },
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Bengaluru",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9716&longitude=77.5946&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "f6699a535640c0f70c31d4d09485f26b8718fb3c19a8fbe194590127c7f42b1f",
+    "bytes": 302722
+  },
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Hyderabad",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=17.3850&longitude=78.4867&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "0cad6fe8e8fd2653f6126e64db36de18c5e3c225a8f5ced86965760763f59f9c",
+    "bytes": 302722
+  },
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Ahmedabad",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.0225&longitude=72.5714&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "9d4df9ea46d54cd141d95dd3112875163d829d09955466b1f902c38168d288e8",
+    "bytes": 302721
+  },
+  {
+    "name": "Open-Meteo Historical Weather API, ERA5-Land, Nagpur",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=21.1458&longitude=79.0882&start_date=1980-01-01&end_date=2025-12-31&daily=temperature_2m_max&timezone=Asia%2FKolkata&models=era5_land",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://open-meteo.com/en/licence",
+    "retrieved": "2026-10-20",
+    "sha256": "fd03df60dc227da9cec4fd428d38113a1f6941d15dfbd179f345ca22153647f9",
+    "bytes": 302726
+  }
+]
