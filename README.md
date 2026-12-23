@@ -145,7 +145,7 @@ Registered in `BUDGETS.md` before the chart engine was written and never raised 
 | Story data | ≤ 150 KB per file | grid 16,474 B; heat 61,234 B; air 47,135 B | The build refuses to write a larger file |
 | Prose numbers | 100% bound to facts | Every prose number matches the data | `uv run storydata check`; also a pytest |
 | Narrow screens | No horizontal scroll at 375 px; chart and active step both visible | Passes on all three stories | Also covers keyboard steps and reduced motion; a run with reduced motion off fails it |
-| Tests | — | 159 `pytest` tests, 54 `node --test` tests, all passing | Runtime dependencies in the site: 0 |
+| Tests | — | 162 `pytest` tests, 54 `node --test` tests, all passing | Runtime dependencies in the site: 0 |
 
 ## 6. How to run
 
