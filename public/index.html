@@ -12,29 +12,44 @@
   </head>
   <body>
     <main class="hub">
-      <h1>Data stories about India</h1>
+      <h1><span class="marker">Data stories about India</span></h1>
       <p class="lede">
         Short stories that you read by scrolling: electricity, heat and air. Every chart is drawn by a small hand-built
         engine, with no chart library, and every number in the text is checked against the data it
         came from.
       </p>
       <ul class="cards">
-        <li class="card">
+        <li class="card card--grid">
           <a href="grid.html">
-            <h2>India's grid: how fast solar grew, and whether coal actually fell</h2>
-            <p>Monthly electricity generation, source by source.</p>
+            <img src="img/cover-grid.svg" width="400" height="440" alt="Months of electricity, shown as layers from zero: all generation at the back, coal in front of it, and a thin but fast-growing band of solar.">
+            <div class="card__text">
+              <h2>India's grid: how fast solar grew, and whether coal actually fell</h2>
+              <p class="card__stat"><strong><span data-fact="grid.solar_mult">4.3x</span></strong> as much solar power</p>
+              <p>Solar grew from <span data-fact="grid.solar_base_twh">48</span> to <span data-fact="grid.solar_last_twh">206</span> terawatt-hours between <span data-fact="grid.year_base">2019</span> and <span data-fact="grid.year_last">2025</span>. Coal still added more: <span data-fact="grid.coal_add_twh">285</span>, against <span data-fact="grid.solar_add_twh">158</span> from solar.</p>
+              <p class="card__go">Read the story</p>
+            </div>
           </a>
         </li>
-        <li class="card">
+        <li class="card card--heat">
           <a href="heat.html">
-            <h2>India's heat: are the metros getting more very hot days?</h2>
-            <p>Counting the hottest days in the big cities, year by year.</p>
+            <img src="img/cover-heat.svg" width="400" height="440" alt="A bar for each year of very hot days in Delhi. The bars rise and fall sharply from year to year, with no steady climb.">
+            <div class="card__text">
+              <h2>India's heat: are the metros getting more very hot days?</h2>
+              <p class="card__stat"><strong><span data-fact="heat.n_rise">0</span></strong> clear rises in <span data-fact="heat.n_cities">8</span> cities</p>
+              <p>Delhi averages <span data-fact="heat.delhi_40_mean">34.2</span> days a year at <span data-fact="heat.thr_40">40 °C</span> or more, but the count swings from <span data-fact="heat.delhi_40_max">63</span> in <span data-fact="heat.delhi_40_max_year">2010</span> to <span data-fact="heat.delhi_40_min">10</span> in <span data-fact="heat.delhi_40_min_year">2020</span>.</p>
+              <p class="card__go">Read the story</p>
+            </div>
           </a>
         </li>
-        <li class="card">
+        <li class="card card--air">
           <a href="air.html">
-            <h2>India's air: the seasonal PM2.5 cycle</h2>
-            <p>Delhi against other metros, month after month.</p>
+            <img src="img/cover-air.svg" width="400" height="440" alt="Rings of months, the oldest year inside. Every ring turns dark red in winter, at the top, and pale green in the monsoon, at the bottom.">
+            <div class="card__text">
+              <h2>India's air: the seasonal PM2.5 cycle</h2>
+              <p class="card__stat"><strong><span data-fact="air.winter_vs_monsoon">6.1x</span></strong> as much PM2.5 in winter</p>
+              <p>Delhi averages <span data-fact="air.delhi_winter_avg">205 µg/m³</span> in winter and <span data-fact="air.delhi_monsoon_avg">33 µg/m³</span> in the monsoon, at one monitor. <span data-fact="air.days_over_naaqs_share_delhi">57%</span> of its measured days were over India's own daily limit.</p>
+              <p class="card__go">Read the story</p>
+            </div>
           </a>
         </li>
       </ul>

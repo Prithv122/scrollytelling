@@ -70,6 +70,7 @@ flowchart LR
 
 - **Pipeline (`src/storydata/`).** `fetch` downloads and hashes. `build` reduces to a JSON document of shared-grid series plus named facts (`value`, `display`, `what`). `common.validate_story()` enforces the contract on every write and refuses any file over 150 KB. `build` also refuses a raw file whose SHA-256 differs from the one recorded when it was fetched. Output is written with LF line endings so the bytes are the same on every OS. The "retrieved" date in each footer is a bound fact read from the source record, and re-fetching air files whose hash is unchanged keeps their original retrieval date.
 - **Prose binding.** Every number a reader sees in a page's body (header, steps, `<noscript>`, footer, and the `aria-label`, `title` and `alt` attributes) sits in an element such as `<span data-fact="grid.solar_mult">4.3x</span>`. Years the data decides, method constants (thresholds, block size, resample count) and number words ("five", "twice") count as numbers too. The only unbound numbers are citations and identifiers inside `data-ref` or `<code>` (a licence name, a statute, a DOI, a URL) and the fixed terms PM2.5 and µg/m³. `storydata check` fails on a text that differs from the fact's `display`, on an unknown key, and on any digit or number word outside such an element. The numbers are plain HTML text, so they are present with JavaScript off, and the `<noscript>` block restates the key facts the same way. The check guards numbers, not wording: direction words are guarded by claims tests per story.
+- **Cover pictures (`scripts/draw_covers.py`).** The three pictures on the front page are drawn from `public/data/*.json`, and a test fails if a committed picture no longer matches the data.
 - **Front end (`public/js/`).** `main.js` reads `data-story`, fetches `data/<id>.json` and imports `stories/<id>.js`, which turns the data into one chart state per step. `scrolly.js` activates the step that crosses a trigger line (0.5 of the viewport, 0.8 on narrow screens) and handles arrow and page keys. `chart/` holds scales, ticks, stacking, shapes, a tween that interpolates numbers, and the data table behind each chart.
 - **Accessibility.** Each chart has an `aria-label` that changes per step, a hidden polite live region that carries the same per-step description for screen readers, and a `<details>` data table built from the same state. `prefers-reduced-motion` turns tweens off. Steps are focusable.
 
@@ -148,7 +149,7 @@ Registered in `BUDGETS.md` before the chart engine was written and never raised 
 
 ## 6. How to run
 
-Tests and the site do not need the raw downloads, because `public/data/*.json` is committed. The suite is 159 `pytest` tests and 54 `node --test` tests.
+Tests and the site do not need the raw downloads, because `public/data/*.json` is committed. The suite is 162 `pytest` tests and 54 `node --test` tests.
 
 ```bash
 git clone https://github.com/Prithv122/scrollytelling.git
